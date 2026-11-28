@@ -1,0 +1,22 @@
+/*
+Theme Name: Loop & Loom Concept
+Theme URI: https://github.com/Pink-Crab/yarn-shop
+Author: SolWoker
+Description: Provisional yarn shop block theme for development and review.
+Version: 0.1.0
+Requires at least: 6.6
+Requires PHP: 8.2
+Text Domain: loop-and-loom
+License: GPL-2.0-or-later
+*/
+:root{--cream:#f8f4ea;--green:#173b32;--sage:#e0ebe0;--peach:#f0cdbd;--gold:#e2b964;--ink:#173b32}
+html{scroll-behavior:smooth}body{background:var(--cream);color:var(--ink)}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a74d27;outline-offset:3px}p a{text-decoration:underline}.skip-link{position:absolute;left:-9999px;top:8px;background:white;padding:10px;z-index:99}.skip-link:focus{left:8px}
+.site-header{border-top:8px solid var(--green);padding:16px 0;background:var(--cream)}.site-header .wp-block-navigation{font-size:.82rem}.site-header .wp-block-site-title{font-weight:700;letter-spacing:-.05em}.site-footer{background:var(--green);color:#fff;margin-top:70px;padding:40px 0}.site-footer a{color:#fff}
+.home-hero{min-height:410px;overflow:hidden;border-radius:12px}.home-hero .wp-block-column:first-child{padding:55px 5%}.home-hero h1{font-size:clamp(2.7rem,5vw,5rem);line-height:1.02;letter-spacing:-.06em;max-width:12ch}.hero-art{min-height:410px;background:#eac9b9;position:relative}.hero-art::before,.hero-art::after{content:'';position:absolute;border-radius:50%}.hero-art::before{width:230px;height:230px;background:#86516a;left:21%;top:20%}.hero-art::after{width:155px;height:155px;background:#dcaa56;left:42%;top:45%;box-shadow:70px -75px 0 -20px #cf7045}
+.section-heading{margin-top:50px}.feature-card{border-radius:12px;padding:22px;min-height:220px;display:flex;flex-direction:column;justify-content:end}.feature-card h3{margin:0}.feature-card p{margin:.3em 0}.callout{background:var(--peach);border-radius:12px;padding:36px;margin-top:40px}.callout .wp-block-heading{max-width:16ch}
+.wp-block-button__link,.wc-block-components-button,.single_add_to_cart_button{border-radius:3px!important;background:var(--green)!important;color:#fff!important;padding:12px 24px!important;font-weight:600!important}.wc-block-components-button:hover,.wp-block-button__link:hover,.single_add_to_cart_button:hover{background:#285a4c!important}
+.woocommerce-product-gallery,.wc-block-product-gallery{background:var(--sage);border-radius:10px;overflow:hidden}.woocommerce div.product div.images img{border-radius:10px}.wp-block-woocommerce-product-collection .wc-block-product{background:transparent}.wp-block-woocommerce-product-collection .wc-block-product img,.wc-block-grid__product-image img{border-radius:10px}.wp-block-woocommerce-product-collection .wp-block-post-title{font-weight:700;font-size:1rem}.woocommerce .quantity .qty{min-height:42px}.woocommerce table.variations label{font-weight:600}
+.shop-intro{margin:40px 0 24px}.shop-intro h1{margin:0;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:-.05em}.product-main{padding-top:36px}.product-main .wp-block-post-title{font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.05;letter-spacing:-.05em}.sample-notice{font-size:.8rem;background:#fff6df;padding:8px 12px;text-align:center}.product-main .wp-block-woocommerce-product-image-gallery img{border-radius:10px}
+.shop-filters{background:var(--sage);padding:10px 16px;border-radius:8px;margin-bottom:25px!important;gap:10px!important}.shop-filters p{margin:0!important}.shop-filters a{display:block;background:#fff;padding:8px 14px;border-radius:50px;text-decoration:none;font-size:.85rem}.shop-filters a:hover{text-decoration:underline}
+@media(max-width:700px){.site-header{padding:12px 0}.site-header .wp-block-site-title{font-size:1.3rem}.home-hero{display:flex;flex-direction:column-reverse}.home-hero .wp-block-column:first-child{padding:28px 22px}.hero-art{min-height:260px}.hero-art::before{width:140px;height:140px}.hero-art::after{width:100px;height:100px;box-shadow:45px -50px 0 -12px #cf7045}.feature-card{min-height:185px}.callout{padding:26px}.product-main{padding-top:20px}.site-footer{margin-top:45px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
