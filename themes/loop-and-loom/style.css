@@ -9,7 +9,7 @@ Requires PHP: 8.2
 Text Domain: loop-and-loom
 License: GPL-2.0-or-later
 */
-:root{--cream:#f8f4ea;--green:#173b32;--sage:#e0ebe0;--peach:#f0cdbd;--gold:#e2b964;--ink:#173b32}
+:root{--cream:var(--wp--preset--color--cream);--green:var(--wp--preset--color--green);--sage:var(--wp--preset--color--sage);--peach:var(--wp--preset--color--peach);--gold:var(--wp--preset--color--gold);--ink:var(--wp--preset--color--green)}
 html{scroll-behavior:smooth}body{background:var(--cream);color:var(--ink)}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a74d27;outline-offset:3px}p a{text-decoration:underline}.skip-link{position:absolute;left:-9999px;top:8px;background:white;padding:10px;z-index:99}.skip-link:focus{left:8px}
 .site-header{border-top:8px solid var(--green);padding:16px 0;background:var(--cream)}.site-header .wp-block-navigation{font-size:.82rem}.site-header .wp-block-site-title{font-weight:700;letter-spacing:-.05em}.site-footer{background:var(--green);color:#fff;margin-top:70px;padding:40px 0}.site-footer a{color:#fff}
 .home-hero{min-height:410px;overflow:hidden;border-radius:12px}.home-hero .wp-block-column:first-child{padding:55px 5%}.home-hero h1{font-size:clamp(2.7rem,5vw,5rem);line-height:1.02;letter-spacing:-.06em;max-width:12ch}.hero-art{min-height:410px;background:#eac9b9;position:relative}.hero-art::before,.hero-art::after{content:'';position:absolute;border-radius:50%}.hero-art::before{width:230px;height:230px;background:#86516a;left:21%;top:20%}.hero-art::after{width:155px;height:155px;background:#dcaa56;left:42%;top:45%;box-shadow:70px -75px 0 -20px #cf7045}
