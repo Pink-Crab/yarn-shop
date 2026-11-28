@@ -8,3 +8,5 @@ themes/*
 !plugins/
 plugins/*
 !plugins/yarn-shop-sample-guard/
+
+!plugins/yarn-shop-melange-offer.php

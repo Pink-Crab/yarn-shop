@@ -25,3 +25,9 @@ The concept references Penpot file `243c7d80-3737-8124-8009-043ebc940c90` and si
 ## Browser support
 
 Current Chrome, Firefox, Safari, and Edge at desktop and phone sizes; confirm on real devices before release.
+
+## Knitco Melange on the development database
+
+The five owner-stocked Melange colours 5, 8, 9, 10 and 11 are simple WooCommerce products sold as single 150 g balls at £4 each. Their stock counts are 8, 8, 6, 6 and 8 respectively. The authoritative source for quantities is `users/glynn/documents/yarn-stock.xlsx` in Files. Supplier descriptions confirm 100% acrylic and approximately 420 m per ball. Supplier photography was not copied; WooCommerce placeholders remain.
+
+The original `yarn-shop-melange-offer` plugin applies a £1 discount for each complete group of four eligible balls, including mixed colours. A fifth ball stays at £4. It is separate from the theme and requires WooCommerce. The development checkout guard still prevents orders. These products and the offer have not been deployed to staging or production.
