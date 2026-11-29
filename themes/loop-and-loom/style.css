@@ -21,3 +21,12 @@ html{scroll-behavior:smooth}body{background:var(--cream);color:var(--ink)}a{colo
 .single_add_to_cart_button.disabled,.single_add_to_cart_button:disabled{opacity:1!important;background:#315447!important;color:#fff!important;cursor:not-allowed}
 @media(max-width:700px){.site-header{padding:12px 0}.site-header .wp-block-site-title{font-size:1.3rem}.home-hero{display:flex;flex-direction:column-reverse}.home-hero .wp-block-column:first-child{padding:28px 22px}.hero-art{min-height:260px}.hero-art::before{width:140px;height:140px}.hero-art::after{width:100px;height:100px;box-shadow:45px -50px 0 -12px #cf7045}.feature-card{min-height:185px}.callout{padding:26px}.product-main{padding-top:20px}.site-footer{margin-top:45px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Stocked yarn facts share the theme stylesheet and colour presets. */
+.yarn-shop-specs{margin:1.5rem 0;padding:1.25rem;border:1px solid var(--sage);border-radius:.6rem;background:var(--sage)}
+.yarn-shop-specs h2{margin:0 0 .75rem;font-size:1.35rem}
+.yarn-shop-specs dl{margin:0}
+.yarn-shop-spec-row{display:grid;grid-template-columns:minmax(8rem,1fr) minmax(0,1.5fr);gap:.75rem;padding:.45rem 0;border-top:1px solid var(--cream)}
+.yarn-shop-spec-row dt{font-weight:700}
+.yarn-shop-spec-row dd{margin:0}
+@media(max-width:700px){.yarn-shop-spec-row{grid-template-columns:1fr;gap:.15rem}}

@@ -1,12 +1,12 @@
 # Yarn shop development code
 
-This public repository contains original `wp-content` code for the **provisional** Loop & Loom yarn shop. The name, prices, illustrations, and merchandise are samples. They are not approved inventory or policy statements.
+This public repository contains original `wp-content` code for the **provisional** Loop & Loom yarn shop. The six original concept products and illustrations are samples. The stocked Knitco merchandise, prices and quantities described below were supplied by the owner for development review.
 
 ## Repository and branches
 
 `develop` is the staging branch; `main` is reserved for production. Work is reviewed on `feature/storefront-theme`. The development site is `https://yarn-shop.pinkcrab.space`; no staging or production deployment target is configured. A push must be checked against deployment settings before it is made.
 
-Only `themes/loop-and-loom` and `plugins/yarn-shop-sample-guard` are original code. WordPress core, the WordPress.org plugins, uploads, database, keys, customer records, and server configuration are excluded by `.gitignore`.
+Only `themes/loop-and-loom` and the three `yarn-shop-*` plugins are original code. WordPress core, the WordPress.org plugins, uploads, database, keys, customer records, and server configuration are excluded by `.gitignore`.
 
 ## Setup
 
@@ -28,6 +28,12 @@ Current Chrome, Firefox, Safari, and Edge at desktop and phone sizes; confirm on
 
 ## Knitco Melange on the development database
 
-The five owner-stocked Melange colours 5, 8, 9, 10 and 11 are simple WooCommerce products sold as single 150 g balls at £4 each. Their stock counts are 8, 8, 6, 6 and 8 respectively. The authoritative source for quantities is `users/glynn/documents/yarn-stock.xlsx` in Files. Supplier descriptions confirm 100% acrylic and approximately 420 m per ball. Supplier photography was not copied; WooCommerce placeholders remain.
+The five owner-stocked Melange colours 5, 8, 9, 10 and 11 are simple WooCommerce products sold as single 150 g balls at £4 each. Their stock counts are 8, 8, 6, 6 and 8 respectively. The authoritative source for quantities is `users/glynn/documents/yarn-stock.xlsx` in Files. Supplier descriptions confirm 100% acrylic and 420 m per ball. Matched supplier photography was copied to the development media library after the owner authorised temporary development use; provenance is stored on the product records.
 
-The original `yarn-shop-melange-offer` plugin applies a £1 discount for each complete group of four eligible balls, including mixed colours. A fifth ball stays at £4. It is separate from the theme and requires WooCommerce. The development checkout guard still prevents orders. These products and the offer have not been deployed to staging or production.
+The `yarn-shop-melange-offer` plugin applies a £1 discount for each complete group of four eligible Melange or Northern Lights balls, including mixed colours. A fifth ball stays at £4. It is separate from the theme and requires WooCommerce. The development checkout guard still prevents orders. These products and the offer have not been deployed to staging or production.
+
+## Stocked Knitco products on the development database
+
+The development database now includes the five Melange single-ball shades, Northern Lights colour 9 as two single balls, and seven Vintage Cotton five-ball pack entries. Owner retail is £4 per eligible single ball or £5 per Vintage pack. The dedicated offer plugin discounts each complete four-ball group across the Melange and Northern Lights products. Vintage packs are excluded.
+
+The `yarn-shop-product-specs` plugin registers queryable numeric product metadata and renders specifications from global WooCommerce attributes and the same metadata. Product photos from matched supplier pages are temporary development-only copies with source URLs recorded per product. The vv54 and v09 owner stock codes have no confirmed supplier shade match and retain neutral placeholders. Replace photos or secure usage rights before any live publication.

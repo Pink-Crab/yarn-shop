@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Yarn Shop Melange Offer
- * Description: Discounts each complete group of four selected Melange balls by £1 in the cart.
- * Version: 0.1.0
+ * Plugin Name: Yarn Shop Knitco Cakes Offer
+ * Description: Discounts each complete group of four selected Knitco cakes by £1 in the cart.
+ * Version: 0.2.0
  * Requires PHP: 8.0
  * Requires Plugins: woocommerce
  * Text Domain: yarn-shop-melange-offer
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Apply the mix-and-match offer to the five stocked Melange shades only.
+ * Apply the mix-and-match offer to the stocked Melange shades and Northern Lights shade 9.
  * WooCommerce displays the discount as a separate cart line, leaving the
  * individual product price at £4 and any remainder at its normal price.
  *
@@ -32,6 +32,7 @@ function yarn_shop_melange_apply_offer( $cart ) {
 		'KNITCO-MELANGE-9',
 		'KNITCO-MELANGE-10',
 		'KNITCO-MELANGE-11',
+		'KNITCO-NORTHERN-LIGHTS-9',
 	);
 	$eligible_count = 0;
 
@@ -45,7 +46,7 @@ function yarn_shop_melange_apply_offer( $cart ) {
 	$groups = intdiv( $eligible_count, 4 );
 	if ( $groups > 0 ) {
 		/* Translators: %d is the number of qualifying four-ball groups. */
-		$label = sprintf( _n( 'Knitco Melange 4 for £15 (%d group)', 'Knitco Melange 4 for £15 (%d groups)', $groups, 'yarn-shop-melange-offer' ), $groups );
+		$label = sprintf( _n( 'Knitco cakes 4 for £15 (%d group)', 'Knitco cakes 4 for £15 (%d groups)', $groups, 'yarn-shop-melange-offer' ), $groups );
 		$cart->add_fee( $label, -1 * $groups, false );
 	}
 }
