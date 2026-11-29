@@ -37,3 +37,7 @@ The `yarn-shop-melange-offer` plugin applies a £1 discount for each complete gr
 The development database now includes the five Melange single-ball shades, Northern Lights colour 9 as two single balls, and seven Vintage Cotton five-ball pack entries. Owner retail is £4 per eligible single ball or £5 per Vintage pack. The dedicated offer plugin discounts each complete four-ball group across the Melange and Northern Lights products. Vintage packs are excluded.
 
 The `yarn-shop-product-specs` plugin registers queryable numeric product metadata and renders specifications from global WooCommerce attributes and the same metadata. Product photos from matched supplier pages are temporary development-only copies with source URLs recorded per product. The vv54 and v09 owner stock codes have no confirmed supplier shade match and retain neutral placeholders. Replace photos or secure usage rights before any live publication.
+
+## Stocked yarn categories and tags
+
+The 13 stocked products use WooCommerce's `Yarn` parent category with `Melange` (five), `Northern Lights` (one) and `Vintage Cotton` (seven) child categories. The six original sample products keep their existing categories. Tags are `Acrylic yarn` for the six eligible single-ball products and `Cotton blend` plus `Five-ball pack` for the seven Vintage entries. The shop template links to these category and tag archives; product pages render their assigned tag links from WooCommerce terms. Attribute and numeric metadata remain the source of filterable specifications.

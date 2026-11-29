@@ -138,7 +138,18 @@ function yarn_shop_specs_markup( $product ) {
 	if ( ! $product->get_meta( '_yarn_shop_supplier_shade_verified' ) ) {
 		$rows[] = yarn_shop_specs_row( __( 'Supplier shade match', 'yarn-shop-product-specs' ), __( 'Unverified for this owner stock code', 'yarn-shop-product-specs' ) );
 	}
-	return '<section class="yarn-shop-specs" aria-label="' . esc_attr__( 'Yarn specifications', 'yarn-shop-product-specs' ) . '"><h2>' . esc_html__( 'Yarn specifications', 'yarn-shop-product-specs' ) . '</h2><dl>' . implode( '', $rows ) . '</dl></section>';
+	$tag_links = array();
+	$tags      = get_the_terms( $product->get_id(), 'product_tag' );
+	if ( is_array( $tags ) ) {
+		foreach ( $tags as $tag ) {
+			$url = get_term_link( $tag );
+			if ( ! is_wp_error( $url ) ) {
+				$tag_links[] = '<a href="' . esc_url( $url ) . '">' . esc_html( $tag->name ) . '</a>';
+			}
+		}
+	}
+	$tag_nav = $tag_links ? '<nav class="yarn-shop-tag-links" aria-label="' . esc_attr__( 'Product tags', 'yarn-shop-product-specs' ) . '"><strong>' . esc_html__( 'Tags:', 'yarn-shop-product-specs' ) . '</strong> ' . implode( ', ', $tag_links ) . '</nav>' : '';
+	return '<section class="yarn-shop-specs" aria-label="' . esc_attr__( 'Yarn specifications', 'yarn-shop-product-specs' ) . '"><h2>' . esc_html__( 'Yarn specifications', 'yarn-shop-product-specs' ) . '</h2><dl>' . implode( '', $rows ) . '</dl>' . $tag_nav . '</section>';
 }
 
 /**
