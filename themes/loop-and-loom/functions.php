@@ -1,11 +1,9 @@
 <?php
 /** Theme setup and styles. */
+defined( 'ABSPATH' ) || exit;
+
 add_action( 'wp_enqueue_scripts', function () {
-    wp_enqueue_style( 'loop-and-loom', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
-    if ( is_front_page() ) {
-        wp_enqueue_style( 'loop-and-loom-home', get_theme_file_uri( 'assets/css/home.css' ), array( 'loop-and-loom' ), (string) filemtime( get_theme_file_path( 'assets/css/home.css' ) ) );
-    }
-    wp_enqueue_style( 'loop-and-loom-navigation', get_theme_file_uri( 'assets/css/primary-navigation.css' ), array( 'loop-and-loom' ), filemtime( get_theme_file_path( 'assets/css/primary-navigation.css' ) ) );
+    wp_enqueue_style( 'loop-and-loom', get_stylesheet_uri(), array(), (string) filemtime( get_stylesheet_directory() . '/style.css' ) );
 } );
 
 /** Keep stocked yarn families in the primary menu in sync with WooCommerce. */
