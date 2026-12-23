@@ -1,0 +1,81 @@
+{
+  "version": 3,
+  "settings": {
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1240px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "cream",
+          "name": "Cream",
+          "color": "#f8f4ea"
+        },
+        {
+          "slug": "green",
+          "name": "Deep green",
+          "color": "#173b32"
+        },
+        {
+          "slug": "sage",
+          "name": "Sage",
+          "color": "#e0ebe0"
+        },
+        {
+          "slug": "peach",
+          "name": "Peach",
+          "color": "#f0cdbd"
+        },
+        {
+          "slug": "gold",
+          "name": "Gold",
+          "color": "#e2b964"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "Inter, system-ui, sans-serif",
+          "slug": "sans",
+          "name": "Sans"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#f8f4ea",
+      "text": "#173b32"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--sans)",
+      "fontSize": "16px",
+      "lineHeight": "1.5"
+    },
+    "elements": {
+      "button": {
+        "color": {
+          "background": "#173b32",
+          "text": "#ffffff"
+        },
+        "border": {
+          "radius": "3px"
+        }
+      }
+    }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "Header",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Footer",
+      "area": "footer"
+    }
+  ]
+}

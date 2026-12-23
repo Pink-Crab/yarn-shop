@@ -5,3 +5,10 @@
 themes/*
 !themes/loop-and-loom/
 !.editorconfig
+!plugins/
+plugins/*
+!plugins/yarn-shop-sample-guard/
+
+!plugins/yarn-shop-melange-offer.php
+
+!plugins/yarn-shop-product-specs/
