@@ -3,7 +3,7 @@
   "settings": {
     "layout": {
       "contentSize": "760px",
-      "wideSize": "1240px"
+      "wideSize": "1312px"
     },
     "color": {
       "palette": [
@@ -31,11 +31,58 @@
           "slug": "gold",
           "name": "Gold",
           "color": "#e2b964"
+        },
+        {
+          "slug": "aubergine",
+          "name": "Aubergine",
+          "color": "#2e1430"
+        },
+        {
+          "slug": "pink",
+          "name": "Pink",
+          "color": "#f6d7e1"
+        },
+        {
+          "slug": "lilac",
+          "name": "Lilac",
+          "color": "#cdb9f2"
         }
       ]
     },
     "typography": {
       "fontFamilies": [
+        {
+          "fontFamily": "\"Work Sans\", system-ui, sans-serif",
+          "slug": "work-sans",
+          "name": "Work Sans",
+          "fontFace": [
+            {
+              "fontFamily": "Work Sans",
+              "fontWeight": "100 900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/work-sans-latin-wght-normal.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "fontFamily": "\"DM Serif Display\", Georgia, serif",
+          "slug": "dm-serif-display",
+          "name": "DM Serif Display",
+          "fontFace": [
+            {
+              "fontFamily": "DM Serif Display",
+              "fontWeight": "400",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/dm-serif-display-latin-400-normal.woff2"
+              ]
+            }
+          ]
+        },
         {
           "fontFamily": "Inter, system-ui, sans-serif",
           "slug": "sans",
@@ -50,7 +97,7 @@
       "text": "#173b32"
     },
     "typography": {
-      "fontFamily": "var(--wp--preset--font-family--sans)",
+      "fontFamily": "var(--wp--preset--font-family--work-sans)",
       "fontSize": "16px",
       "lineHeight": "1.5"
     },
@@ -62,6 +109,12 @@
         },
         "border": {
           "radius": "3px"
+        }
+      },
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--dm-serif-display)",
+          "fontWeight": "400"
         }
       }
     }
