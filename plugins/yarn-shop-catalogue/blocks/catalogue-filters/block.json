@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "yarn-shop/catalogue-filters",
+	"title": "Catalogue filters",
+	"category": "woocommerce",
+	"description": "Kind, fibre, price and availability filters for the shop and product category archives.",
+	"textdomain": "yarn-shop-catalogue",
+	"supports": {
+		"autoRegister": true,
+		"html": false,
+		"multiple": false
+	},
+	"render": "file:./render.php"
+}

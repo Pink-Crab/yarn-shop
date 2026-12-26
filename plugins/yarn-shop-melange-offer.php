@@ -4,7 +4,10 @@
  * Description: Discounts each complete group of four selected Knitco cakes by £1 in the cart.
  * Version: 0.2.0
  * Requires PHP: 8.0
+ * Requires at least: 6.5
  * Requires Plugins: woocommerce
+ * WC requires at least: 8.0
+ * WC tested up to: 11.3.1
  * Text Domain: yarn-shop-melange-offer
  *
  * @package Yarn_Shop_Melange_Offer
@@ -21,8 +24,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @param WC_Cart $cart Current cart.
  */
-function yarn_shop_melange_apply_offer( $cart ) {
-	if ( ! $cart || ! function_exists( 'wc_get_product' ) ) {
+function yarn_shop_melange_apply_offer( $cart ): void {
+	if ( null === $cart || ! function_exists( 'wc_get_product' ) ) {
 		return;
 	}
 
