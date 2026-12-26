@@ -171,6 +171,10 @@
       "header-height": "5.875rem",
       "control-height": "2.75rem",
       "gutter": "1.625rem",
+      "button": {
+        "padding-block": "0.9rem",
+        "padding-inline": "var(--wp--preset--spacing--40)"
+      },
       "line": "1px solid var(--wp--preset--color--border)",
       "focus": "3px solid var(--wp--preset--color--contrast)",
       "layer": {
@@ -235,10 +239,10 @@
         },
         "spacing": {
           "padding": {
-            "top": "0.9rem",
-            "right": "var(--wp--preset--spacing--40)",
-            "bottom": "0.9rem",
-            "left": "var(--wp--preset--spacing--40)"
+            "top": "var(--wp--custom--button--padding-block)",
+            "right": "var(--wp--custom--button--padding-inline)",
+            "bottom": "var(--wp--custom--button--padding-block)",
+            "left": "var(--wp--custom--button--padding-inline)"
           }
         },
         ":hover": {
@@ -281,6 +285,26 @@
       }
     },
     "blocks": {
+      "core/heading": {
+        "variations": {
+          "tight": {
+            "typography": {
+              "letterSpacing": "-0.04em"
+            }
+          },
+          "snug": {
+            "typography": {
+              "letterSpacing": "-0.03em"
+            }
+          },
+          "footer-title": {
+            "typography": {
+              "letterSpacing": "-0.03em",
+              "lineHeight": "1.375"
+            }
+          }
+        }
+      },
       "core/navigation": {
         "typography": {
           "fontSize": "var(--wp--preset--font-size--control)",
@@ -292,6 +316,12 @@
           "fontSize": "var(--wp--preset--font-size--xx-large)"
         },
         "variations": {
+          "product-name": {
+            "typography": {
+              "letterSpacing": "-0.04em",
+              "lineHeight": "1.2"
+            }
+          },
           "product-card": {
             "typography": {
               "fontFamily": "var(--wp--preset--font-family--display)",

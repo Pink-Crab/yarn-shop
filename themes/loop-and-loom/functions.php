@@ -21,18 +21,37 @@ add_action(
 	}
 );
 
-/** Product card looks (title, price) are theme.json block style variations; register their names. */
+/**
+ * Heading and product looks are theme.json block style variations (styles.blocks.*.variations); register their names
+ * so WordPress prints them and the editor offers them.
+ */
 add_action(
 	'init',
 	function () {
-		foreach ( array( 'core/post-title', 'woocommerce/product-price' ) as $block_name ) {
-			register_block_style(
-				$block_name,
-				array(
-					'name'  => 'product-card',
-					'label' => __( 'Product card', 'loop-and-loom' ),
-				)
-			);
+		$styles = array(
+			'core/heading'              => array(
+				'tight'        => __( 'Tight', 'loop-and-loom' ),
+				'snug'         => __( 'Snug', 'loop-and-loom' ),
+				'footer-title' => __( 'Footer title', 'loop-and-loom' ),
+			),
+			'core/post-title'           => array(
+				'product-card' => __( 'Product card', 'loop-and-loom' ),
+				'product-name' => __( 'Product name', 'loop-and-loom' ),
+			),
+			'woocommerce/product-price' => array(
+				'product-card' => __( 'Product card', 'loop-and-loom' ),
+			),
+		);
+		foreach ( $styles as $block_name => $variations ) {
+			foreach ( $variations as $name => $label ) {
+				register_block_style(
+					$block_name,
+					array(
+						'name'  => $name,
+						'label' => $label,
+					)
+				);
+			}
 		}
 	}
 );

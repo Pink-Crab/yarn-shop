@@ -49,7 +49,7 @@ $loop_and_loom_in_stock = $loop_and_loom_product->is_in_stock();
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"product-buy","layout":{"type":"default"}} -->
-<div class="wp-block-group product-buy"><!-- wp:post-title {"level":1,"fontSize":"headline","__woocommerceNamespace":"woocommerce/product-query/product-title"} /-->
+<div class="wp-block-group product-buy"><!-- wp:post-title {"level":1,"className":"is-style-product-name","fontSize":"headline","__woocommerceNamespace":"woocommerce/product-query/product-title"} /-->
 <!-- wp:group {"className":"product-price-line","layout":{"type":"default"}} -->
 <div class="wp-block-group product-price-line"><!-- wp:woocommerce/product-price {"fontSize":"x-large"} /-->
 <?php if ( $loop_and_loom_in_stock && '' !== $loop_and_loom_buying['unit'] ) : ?>
@@ -86,8 +86,8 @@ $loop_and_loom_in_stock = $loop_and_loom_product->is_in_stock();
 <!-- wp:post-content {"className":"product-description","layout":{"type":"default"}} /-->
 <?php endif; ?>
 <?php if ( array() !== $loop_and_loom_details ) : ?>
-<!-- wp:heading {"className":"product-details__title","fontSize":"large"} -->
-<h2 class="wp-block-heading product-details__title has-large-font-size"><?php esc_html_e( 'Yarn details', 'loop-and-loom' ); ?></h2>
+<!-- wp:heading {"className":"product-details__title is-style-snug","fontSize":"large"} -->
+<h2 class="wp-block-heading product-details__title is-style-snug has-large-font-size"><?php esc_html_e( 'Yarn details', 'loop-and-loom' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:table {"className":"product-details"} -->
 <figure class="wp-block-table product-details"><table><caption class="screen-reader-text"><?php esc_html_e( 'Yarn details', 'loop-and-loom' ); ?></caption><tbody>
@@ -103,20 +103,15 @@ $loop_and_loom_in_stock = $loop_and_loom_product->is_in_stock();
 <?php if ( loop_and_loom_product_has_related( $loop_and_loom_product ) ) : ?>
 <!-- wp:group {"tagName":"section","align":"wide","className":"product-related","layout":{"type":"default"}} -->
 <section class="wp-block-group alignwide product-related"><!-- wp:group {"className":"product-related__head","layout":{"type":"default"}} -->
-<div class="wp-block-group product-related__head"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Related yarns', 'loop-and-loom' ); ?></h2>
+<div class="wp-block-group product-related__head"><!-- wp:heading {"className":"is-style-tight"} -->
+<h2 class="wp-block-heading is-style-tight"><?php esc_html_e( 'Related yarns', 'loop-and-loom' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"product-related__all","fontSize":"control"} -->
 <p class="product-related__all has-control-font-size"><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Shop all yarn', 'loop-and-loom' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- wp:woocommerce/product-collection {"queryId":1,"query":{"perPage":3,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":[],"isProductCollectionBlock":true,"woocommerceOnSale":false,"woocommerceStockStatus":["instock"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"collection":"woocommerce/product-collection/related","hideControls":["inherit"],"queryContextIncludes":["collection"],"className":"product-tiles"} -->
-<div class="wp-block-woocommerce-product-collection product-tiles"><!-- wp:woocommerce/product-template -->
-<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","isDescendentOfQueryLoop":true,"scale":"contain"} /-->
-<!-- wp:post-title {"level":3,"isLink":true,"className":"is-style-product-card","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
-<!-- wp:yarn-shop/product-pack /-->
-<!-- wp:woocommerce/product-price {"isDescendentOfQueryLoop":true,"className":"is-style-product-card","fontSize":"control"} /-->
-<!-- /wp:woocommerce/product-template --></div>
+<div class="wp-block-woocommerce-product-collection product-tiles"><?php echo loop_and_loom_product_tile( 3, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block markup from fixed strings (inc/shop.php). ?></div>
 <!-- /wp:woocommerce/product-collection --></section>
 <!-- /wp:group -->
 <?php endif; ?>

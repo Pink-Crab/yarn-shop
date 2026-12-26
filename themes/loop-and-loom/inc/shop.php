@@ -117,6 +117,35 @@ function loop_and_loom_shop_more(): ?array {
 }
 
 /**
+ * The product tile, written once for every product tile collection (the front page range, the shop archives and
+ * Related yarns): the photograph, the name as a link, the pack line where asked for, and the price. Returns the
+ * collection's product template as block markup, for a pattern to place inside its woocommerce/product-collection.
+ *
+ * @param int  $level Heading level of the name: 2 when the tiles are the page's main list, 3 under a section heading.
+ * @param bool $pack  Show the pack line (yarn-shop/product-pack) under the name.
+ * @return string Block markup built from fixed strings and the two arguments.
+ */
+function loop_and_loom_product_tile( int $level, bool $pack ): string {
+	$title = array(
+		'level'                  => min( 6, max( 1, $level ) ),
+		'isLink'                 => true,
+		'className'              => 'is-style-product-card',
+		'__woocommerceNamespace' => 'woocommerce/product-collection/product-title',
+	);
+	$parts = array(
+		'<!-- wp:woocommerce/product-template -->',
+		'<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","isDescendentOfQueryLoop":true,"scale":"contain"} /-->',
+		'<!-- wp:post-title ' . wp_json_encode( $title, JSON_UNESCAPED_SLASHES ) . ' /-->',
+	);
+	if ( $pack ) {
+		$parts[] = '<!-- wp:yarn-shop/product-pack /-->';
+	}
+	$parts[] = '<!-- wp:woocommerce/product-price {"isDescendentOfQueryLoop":true,"className":"is-style-product-card","fontSize":"control"} /-->';
+	$parts[] = '<!-- /wp:woocommerce/product-template -->';
+	return implode( "\n", $parts );
+}
+
+/**
  * Show each product's tile photograph, when one is chosen, inside the product tile collections (class
  * product-tiles, on the front page and the shop archives); everywhere else products keep their own main photograph.
  *

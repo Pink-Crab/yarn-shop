@@ -16,8 +16,8 @@ $loop_and_loom_cart = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_p
 <!-- wp:group {"align":"wide","className":"site-footer__inner","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide site-footer__inner"><!-- wp:group {"className":"site-footer__columns","layout":{"type":"default"}} -->
 <div class="wp-block-group site-footer__columns"><!-- wp:group {"className":"site-footer__shop","layout":{"type":"default"}} -->
-<div class="wp-block-group site-footer__shop"><!-- wp:heading {"className":"site-footer__title"} -->
-<h2 class="wp-block-heading site-footer__title"><?php esc_html_e( 'Yarn clearance', 'loop-and-loom' ); ?></h2>
+<div class="wp-block-group site-footer__shop"><!-- wp:heading {"className":"is-style-footer-title","fontSize":"x-large"} -->
+<h2 class="wp-block-heading is-style-footer-title has-x-large-font-size"><?php esc_html_e( 'Yarn clearance', 'loop-and-loom' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
 <p><?php esc_html_e( 'Odd lots and short runs.', 'loop-and-loom' ); ?></p>

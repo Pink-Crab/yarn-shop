@@ -98,8 +98,8 @@ if ( null !== $loop_and_loom_cotton ) {
 <?php if ( null !== $loop_and_loom_melange ) : ?>
 <!-- wp:group {"align":"wide","className":"home-range home-range--tiles","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide home-range home-range--tiles"><!-- wp:group {"className":"home-range__head","layout":{"type":"default"}} -->
-<div class="wp-block-group home-range__head"><!-- wp:heading {"className":"home-range__title","fontSize":"display"} -->
-<h2 class="wp-block-heading home-range__title has-display-font-size"><?php echo esc_html( $loop_and_loom_melange['term']->name ); ?></h2>
+<div class="wp-block-group home-range__head"><!-- wp:heading {"className":"home-range__title is-style-tight","fontSize":"display"} -->
+<h2 class="wp-block-heading home-range__title is-style-tight has-display-font-size"><?php echo esc_html( $loop_and_loom_melange['term']->name ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"home-range__copy","fontSize":"lead"} -->
 <p class="home-range__copy has-lead-font-size"><?php echo esc_html( $loop_and_loom_melange_text['copy'] ); ?><br><strong><?php echo wp_kses_post( $loop_and_loom_melange_text['price'] ); ?></strong></p>
@@ -111,11 +111,7 @@ if ( null !== $loop_and_loom_cotton ) {
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 <!-- wp:woocommerce/product-collection <?php echo wp_json_encode( $loop_and_loom_tiles_block ); ?> -->
-<div class="wp-block-woocommerce-product-collection product-tiles"><!-- wp:woocommerce/product-template -->
-<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","isDescendentOfQueryLoop":true,"scale":"contain"} /-->
-<!-- wp:post-title {"level":3,"isLink":true,"className":"is-style-product-card","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
-<!-- wp:woocommerce/product-price {"isDescendentOfQueryLoop":true,"className":"is-style-product-card","fontSize":"control"} /-->
-<!-- /wp:woocommerce/product-template --></div>
+<div class="wp-block-woocommerce-product-collection product-tiles"><?php echo loop_and_loom_product_tile( 3, false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block markup from fixed strings (inc/shop.php). ?></div>
 <!-- /wp:woocommerce/product-collection -->
 <!-- wp:paragraph {"className":"home-range__more","fontSize":"control"} -->
 <p class="home-range__more has-control-font-size"><a href="<?php echo esc_url( $loop_and_loom_melange['url'] ); ?>"><?php echo esc_html( $loop_and_loom_melange_text['more'] ); ?></a></p>

@@ -19,8 +19,8 @@ $loop_and_loom_shop   = wc_get_page_permalink( 'shop' );
 <!-- wp:group {"tagName":"main","anchor":"main","className":"shop-main","layout":{"type":"constrained"}} -->
 <main id="main" class="wp-block-group shop-main"><!-- wp:group {"align":"wide","className":"shop-head","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide shop-head"><!-- wp:group {"className":"shop-head__title","layout":{"type":"default"}} -->
-<div class="wp-block-group shop-head__title"><!-- wp:heading {"level":1,"fontSize":"display"} -->
-<h1 class="wp-block-heading has-display-font-size"><?php echo esc_html( loop_and_loom_shop_title() ); ?></h1>
+<div class="wp-block-group shop-head__title"><!-- wp:heading {"level":1,"className":"is-style-tight","fontSize":"display"} -->
+<h1 class="wp-block-heading is-style-tight has-display-font-size"><?php echo esc_html( loop_and_loom_shop_title() ); ?></h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"shop-head__count","fontSize":"lead"} -->
 <p class="shop-head__count has-lead-font-size"><?php echo esc_html( loop_and_loom_shop_count() ); ?>
@@ -31,8 +31,8 @@ $loop_and_loom_shop   = wc_get_page_permalink( 'shop' );
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- wp:yarn-shop/catalogue-filters /-->
-<!-- wp:group {"tagName":"nav","ariaLabel":"<?php echo esc_attr__( 'Yarn ranges', 'loop-and-loom' ); ?>","className":"shop-ranges","layout":{"type":"default"}} -->
-<nav class="wp-block-group shop-ranges" aria-label="<?php esc_attr_e( 'Yarn ranges', 'loop-and-loom' ); ?>"><!-- wp:list -->
+<!-- wp:group {"tagName":"nav","ariaLabel":"<?php echo esc_attr__( 'Shop by range', 'loop-and-loom' ); ?>","className":"shop-ranges","layout":{"type":"default"}} -->
+<nav class="wp-block-group shop-ranges" aria-label="<?php esc_attr_e( 'Shop by range', 'loop-and-loom' ); ?>"><!-- wp:list -->
 <ul class="wp-block-list">
 <?php foreach ( $loop_and_loom_ranges as $loop_and_loom_range ) : ?>
 <!-- wp:list-item -->
@@ -46,12 +46,8 @@ $loop_and_loom_shop   = wc_get_page_permalink( 'shop' );
 <!-- wp:term-description {"align":"wide","className":"shop-description"} /-->
 <!-- wp:woocommerce/store-notices /-->
 <!-- wp:woocommerce/product-collection {"queryId":0,"query":{"isProductCollectionBlock":true,"perPage":12,"postType":"product","order":"desc","orderBy":"date","inherit":true},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"align":"wide","className":"shop-collection product-tiles"} -->
-<div class="wp-block-woocommerce-product-collection alignwide shop-collection product-tiles"><!-- wp:woocommerce/product-template -->
-<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","isDescendentOfQueryLoop":true,"scale":"contain"} /-->
-<!-- wp:post-title {"level":2,"isLink":true,"className":"is-style-product-card","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
-<!-- wp:yarn-shop/product-pack /-->
-<!-- wp:woocommerce/product-price {"isDescendentOfQueryLoop":true,"className":"is-style-product-card","fontSize":"control"} /-->
-<!-- /wp:woocommerce/product-template -->
+<div class="wp-block-woocommerce-product-collection alignwide shop-collection product-tiles"><?php echo loop_and_loom_product_tile( 2, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block markup from fixed strings (inc/shop.php). ?>
+
 <!-- wp:woocommerce/product-collection-no-results -->
 <!-- wp:group {"className":"collection-empty","layout":{"type":"default"}} -->
 <div class="wp-block-group collection-empty"><!-- wp:paragraph {"fontSize":"lead"} -->
