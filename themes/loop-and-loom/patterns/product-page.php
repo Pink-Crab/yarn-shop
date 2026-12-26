@@ -25,14 +25,14 @@ $loop_and_loom_details  = loop_and_loom_product_details( $loop_and_loom_product,
 $loop_and_loom_in_stock = $loop_and_loom_product->is_in_stock();
 ?>
 <!-- wp:group {"tagName":"main","anchor":"main","className":"product-main","layout":{"type":"constrained"}} -->
-<main id="main" class="wp-block-group product-main"><!-- wp:woocommerce/breadcrumbs {"align":"wide","className":"product-path","fontSize":"control"} /-->
+<main id="main" class="wp-block-group product-main"><!-- wp:woocommerce/breadcrumbs {"align":"wide","className":"product-path","fontSize":"product-path"} /-->
 <!-- wp:woocommerce/store-notices {"align":"wide"} /-->
 <!-- wp:group {"align":"wide","className":"product-layout","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide product-layout"><!-- wp:group {"className":"product-photos","layout":{"type":"default"}} -->
 <div class="wp-block-group product-photos">
 <?php if ( $loop_and_loom_photo > 0 ) : ?>
 <!-- wp:image {"id":<?php echo absint( $loop_and_loom_photo ); ?>,"sizeSlug":"large","linkDestination":"none","className":"product-photos__main"} -->
-<figure class="wp-block-image size-large product-photos__main"><?php echo loop_and_loom_product_image( $loop_and_loom_photo, 'large', '(min-width: 782px) 690px, 100vw', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() escapes its own attributes. ?></figure>
+<figure class="wp-block-image size-large product-photos__main"><?php echo loop_and_loom_product_image( $loop_and_loom_photo, 'large', '(min-width: 1440px) 700px, (min-width: 768px) 48vw, 100vw', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() escapes its own attributes. ?></figure>
 <!-- /wp:image -->
 <?php endif; ?>
 <?php if ( array() !== $loop_and_loom_close ) : ?>
@@ -40,7 +40,7 @@ $loop_and_loom_in_stock = $loop_and_loom_product->is_in_stock();
 <div class="wp-block-group product-photos__close">
 	<?php foreach ( $loop_and_loom_close as $loop_and_loom_close_id ) : ?>
 <!-- wp:image {"id":<?php echo absint( $loop_and_loom_close_id ); ?>,"sizeSlug":"medium_large","linkDestination":"none"} -->
-<figure class="wp-block-image size-medium_large"><?php echo loop_and_loom_product_image( $loop_and_loom_close_id, 'medium_large', '(min-width: 782px) 337px, 50vw' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- As above. ?></figure>
+<figure class="wp-block-image size-medium_large"><?php echo loop_and_loom_product_image( $loop_and_loom_close_id, 'medium_large', '(min-width: 1440px) 342px, (min-width: 768px) 24vw, 50vw' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- As above. ?></figure>
 <!-- /wp:image -->
 	<?php endforeach; ?>
 </div>
@@ -51,23 +51,23 @@ $loop_and_loom_in_stock = $loop_and_loom_product->is_in_stock();
 <!-- wp:group {"className":"product-buy","layout":{"type":"default"}} -->
 <div class="wp-block-group product-buy"><!-- wp:post-title {"level":1,"className":"is-style-product-name","fontSize":"headline","__woocommerceNamespace":"woocommerce/product-query/product-title"} /-->
 <!-- wp:group {"className":"product-price-line","layout":{"type":"default"}} -->
-<div class="wp-block-group product-price-line"><!-- wp:woocommerce/product-price {"fontSize":"x-large"} /-->
+<div class="wp-block-group product-price-line"><!-- wp:woocommerce/product-price {"fontSize":"product-price"} /-->
 <?php if ( $loop_and_loom_in_stock && '' !== $loop_and_loom_buying['unit'] ) : ?>
-<!-- wp:paragraph {"className":"product-price-line__unit","fontSize":"control"} -->
-<p class="product-price-line__unit has-control-font-size"><?php echo esc_html( $loop_and_loom_buying['unit'] ); ?></p>
+<!-- wp:paragraph {"className":"product-price-line__unit","fontSize":"buy-detail"} -->
+<p class="product-price-line__unit has-buy-detail-font-size"><?php echo esc_html( $loop_and_loom_buying['unit'] ); ?></p>
 <!-- /wp:paragraph -->
 <?php endif; ?>
 </div>
 <!-- /wp:group -->
 <?php foreach ( $loop_and_loom_buying['offers'] as $loop_and_loom_offer ) : ?>
-<!-- wp:paragraph {"className":"product-offer","fontSize":"large"} -->
-<p class="product-offer has-large-font-size"><?php echo esc_html( $loop_and_loom_offer ); ?></p>
+<!-- wp:paragraph {"className":"product-offer","fontSize":"buy-text"} -->
+<p class="product-offer has-buy-text-font-size"><?php echo esc_html( $loop_and_loom_offer ); ?></p>
 <!-- /wp:paragraph -->
 <?php endforeach; ?>
 <?php if ( array() !== $loop_and_loom_shades ) : ?>
 <!-- wp:group {"tagName":"nav","className":"product-shades","ariaLabel":"<?php echo esc_attr__( 'Colour', 'loop-and-loom' ); ?>","layout":{"type":"default"}} -->
-<nav class="wp-block-group product-shades" aria-label="<?php esc_attr_e( 'Colour', 'loop-and-loom' ); ?>"><!-- wp:paragraph {"className":"product-shades__label","fontSize":"large"} -->
-<p class="product-shades__label has-large-font-size" aria-hidden="true"><?php esc_html_e( 'Colour', 'loop-and-loom' ); ?></p>
+<nav class="wp-block-group product-shades" aria-label="<?php esc_attr_e( 'Colour', 'loop-and-loom' ); ?>"><!-- wp:paragraph {"className":"product-shades__label","fontSize":"buy-text"} -->
+<p class="product-shades__label has-buy-text-font-size" aria-hidden="true"><?php esc_html_e( 'Colour', 'loop-and-loom' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:list {"className":"product-shades__list"} -->
 <ul class="wp-block-list product-shades__list">
@@ -86,8 +86,8 @@ $loop_and_loom_in_stock = $loop_and_loom_product->is_in_stock();
 <!-- wp:post-content {"className":"product-description","layout":{"type":"default"}} /-->
 <?php endif; ?>
 <?php if ( array() !== $loop_and_loom_details ) : ?>
-<!-- wp:heading {"className":"product-details__title is-style-snug","fontSize":"large"} -->
-<h2 class="wp-block-heading product-details__title is-style-snug has-large-font-size"><?php esc_html_e( 'Yarn details', 'loop-and-loom' ); ?></h2>
+<!-- wp:heading {"className":"product-details__title is-style-snug","fontSize":"details-title"} -->
+<h2 class="wp-block-heading product-details__title is-style-snug has-details-title-font-size"><?php esc_html_e( 'Yarn details', 'loop-and-loom' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:table {"className":"product-details"} -->
 <figure class="wp-block-table product-details"><table><caption class="screen-reader-text"><?php esc_html_e( 'Yarn details', 'loop-and-loom' ); ?></caption><tbody>
@@ -103,11 +103,11 @@ $loop_and_loom_in_stock = $loop_and_loom_product->is_in_stock();
 <?php if ( loop_and_loom_product_has_related( $loop_and_loom_product ) ) : ?>
 <!-- wp:group {"tagName":"section","align":"wide","className":"product-related","layout":{"type":"default"}} -->
 <section class="wp-block-group alignwide product-related"><!-- wp:group {"className":"product-related__head","layout":{"type":"default"}} -->
-<div class="wp-block-group product-related__head"><!-- wp:heading {"className":"is-style-tight"} -->
-<h2 class="wp-block-heading is-style-tight"><?php esc_html_e( 'Related yarns', 'loop-and-loom' ); ?></h2>
+<div class="wp-block-group product-related__head"><!-- wp:heading {"className":"is-style-tight","fontSize":"related-title"} -->
+<h2 class="wp-block-heading is-style-tight has-related-title-font-size"><?php esc_html_e( 'Related yarns', 'loop-and-loom' ); ?></h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph {"className":"product-related__all","fontSize":"control"} -->
-<p class="product-related__all has-control-font-size"><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Shop all yarn', 'loop-and-loom' ); ?></a></p>
+<!-- wp:paragraph {"className":"product-related__all","fontSize":"shop-range"} -->
+<p class="product-related__all has-shop-range-font-size"><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Shop all yarn', 'loop-and-loom' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- wp:woocommerce/product-collection {"queryId":1,"query":{"perPage":3,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":[],"isProductCollectionBlock":true,"woocommerceOnSale":false,"woocommerceStockStatus":["instock"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"collection":"woocommerce/product-collection/related","hideControls":["inherit"],"queryContextIncludes":["collection"],"className":"product-tiles"} -->

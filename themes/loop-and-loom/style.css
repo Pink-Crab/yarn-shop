@@ -846,18 +846,23 @@ nav.site-header__nav {
 }
 
 /*
- * The Melange tiles: a row that scrolls sideways, running out to the right
- * edge of the screen. Each tile is 68% of the gutter's width less the gap, at
- * most 16rem, so the next tile shows; the row's end padding lets the last tile
- * settle on the gutter. Every tile is a link, so the keyboard scrolls the row
- * too.
+ * The Melange tiles, and the product page's related yarns: a row that scrolls
+ * sideways, running out to the right edge of the screen. Each tile is 68% of
+ * the gutter's width less the gap, at most 16rem, so the next tile shows; the
+ * row's end padding lets the last tile settle on the gutter. Every tile is a
+ * link, so the keyboard scrolls the row too.
  */
 .home-range--tiles .product-tiles {
 	margin-top: var(--wp--preset--spacing--40);
+}
+
+.home-range--tiles .product-tiles,
+.product-related .product-tiles {
 	margin-right: calc(-1 * var(--wp--custom--page-gutter));
 }
 
-.home-range--tiles .wc-block-product-template {
+.home-range--tiles .wc-block-product-template,
+.product-related .wc-block-product-template {
 	display: flex;
 	gap: 0.75rem;
 	padding-right: var(--wp--custom--page-gutter);
@@ -867,13 +872,15 @@ nav.site-header__nav {
 	scrollbar-width: none;
 }
 
-.home-range--tiles .wc-block-product {
+.home-range--tiles .wc-block-product,
+.product-related .wc-block-product {
 	flex: 0 0 min(calc((100% - 0.75rem) * 0.68), 16rem);
 	scroll-snap-align: start;
 	text-align: start;
 }
 
-.home-range--tiles .wp-block-post-title {
+.home-range--tiles .wp-block-post-title,
+.product-related .wp-block-post-title {
 	margin-top: 0.75rem;
 	text-wrap: balance;
 }
@@ -964,10 +971,15 @@ nav.site-header__nav {
 
 	.home-range--tiles .product-tiles {
 		margin-top: var(--wp--preset--spacing--50);
+	}
+
+	.home-range--tiles .product-tiles,
+	.product-related .product-tiles {
 		margin-right: 0;
 	}
 
-	.home-range--tiles .wc-block-product-template {
+	.home-range--tiles .wc-block-product-template,
+	.product-related .wc-block-product-template {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--wp--preset--spacing--20);
@@ -975,7 +987,8 @@ nav.site-header__nav {
 		overflow: visible;
 	}
 
-	.home-range--tiles .wc-block-product {
+	.home-range--tiles .wc-block-product,
+	.product-related .wc-block-product {
 		text-align: center;
 	}
 
@@ -1027,7 +1040,8 @@ nav.site-header__nav {
 		margin-top: var(--wp--preset--spacing--60);
 	}
 
-	.home-range--tiles .wc-block-product-template {
+	.home-range--tiles .wc-block-product-template,
+	.product-related .wc-block-product-template {
 		gap: var(--wp--preset--spacing--50) var(--wp--custom--gutter);
 	}
 
@@ -1521,10 +1535,11 @@ nav.site-header__nav {
 }
 
 /*
- * Product page, as on the Product board: the path, the photograph on a stone
- * square with the close-ups below, beside the name, price, offers, shade row,
- * stock, quantity and Add to bag, description and yarn details; then three
- * related yarns as product tiles.
+ * Product page, from the 390 phone board up: the path, the photograph on a
+ * stone square with the close-ups below, then the name, price, offers, shade
+ * row, stock, quantity and Add to bag, description and yarn details; then the
+ * related yarns as a sideways row of tiles (three across from 768px). 768px:
+ * the photographs beside the buying column. 1024px: the desktop board.
  */
 .product-main > *,
 .product-layout > *,
@@ -1534,8 +1549,14 @@ nav.site-header__nav {
 }
 
 .product-path {
-	padding-block: 1.75rem 2rem;
+	padding-block: 1rem;
 	border-top: var(--wp--custom--line);
+	line-height: 1.4;
+}
+
+/* WooCommerce gives its path a 1em bottom margin; the padding is the space. */
+.product-path .woocommerce-breadcrumb {
+	margin: 0;
 }
 
 .product-path a {
@@ -1553,7 +1574,7 @@ nav.site-header__nav {
 
 .product-layout {
 	display: grid;
-	gap: var(--wp--preset--spacing--40);
+	gap: 1.75rem;
 }
 
 .product-photos__main {
@@ -1574,8 +1595,8 @@ nav.site-header__nav {
 .product-photos__close {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--wp--preset--spacing--20);
-	margin-top: var(--wp--preset--spacing--20);
+	gap: 0.75rem;
+	margin-top: 0.75rem;
 }
 
 .product-photos__close > * {
@@ -1594,7 +1615,7 @@ nav.site-header__nav {
 	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 0 var(--wp--preset--spacing--20);
-	margin-top: var(--wp--preset--spacing--30);
+	margin-top: var(--wp--preset--spacing--20);
 }
 
 .product-price-line > * {
@@ -1602,23 +1623,24 @@ nav.site-header__nav {
 }
 
 .product-offer {
-	max-width: 32rem;
+	max-width: 34rem;
 	margin-top: 0.75rem;
 }
 
 .product-shades {
-	margin-top: var(--wp--preset--spacing--40);
+	margin-top: 1.75rem;
 }
 
 .product-shades__label {
-	margin: 0 0 var(--wp--preset--spacing--20);
+	margin: 0 0 0.75rem;
 	font-weight: 600;
 }
 
+/* Five swatches fill the column; the gap grows with it. */
 .product-shades__list {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
-	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--10);
+	gap: var(--wp--preset--spacing--20) 0.625rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -1628,7 +1650,7 @@ nav.site-header__nav {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: var(--wp--preset--spacing--10);
+	gap: 0.375rem;
 	text-decoration: none;
 }
 
@@ -1646,6 +1668,10 @@ nav.site-header__nav {
 	width: 75%;
 	height: 75%;
 	object-fit: contain;
+}
+
+.product-shades__code {
+	font-size: var(--wp--preset--font-size--small);
 }
 
 .product-shades__link[aria-current="page"] .product-shades__swatch {
@@ -1680,13 +1706,20 @@ nav.site-header__nav {
 	margin: 0 0 0.4rem;
 }
 
-/* WooCommerce's stock line, quantity stepper and Add to bag button. */
+/*
+ * WooCommerce's stock line, quantity stepper and Add to bag button. The row's
+ * height and the stepper's cells are the boards': 52px, 56px from 768px and
+ * 66px on the desktop.
+ */
 .product-cart {
-	margin-top: var(--wp--preset--spacing--40);
+	--product-buy-row: 3.25rem;
+	--product-buy-cell: 2.75rem;
+	margin-top: 1.25rem;
 }
 
 .product-cart .stock {
-	margin: 0 0 var(--wp--preset--spacing--20);
+	margin: 0 0 0.75rem;
+	font-size: var(--wp--preset--font-size--buy-detail);
 }
 
 /*
@@ -1706,10 +1739,13 @@ nav.site-header__nav {
 	display: flex;
 	flex: 0 0 auto;
 	align-items: stretch;
+	min-height: var(--product-buy-row);
 	margin: 0 !important;
 	border: 1.5px solid var(--wp--preset--color--contrast);
 	border-radius: 0;
 	background: transparent !important;
+	box-sizing: border-box;
+	font-size: var(--wp--preset--font-size--buy-text);
 }
 
 /* With one left WooCommerce hides the field; leave no empty box. */
@@ -1722,18 +1758,19 @@ nav.site-header__nav {
 }
 
 .product-cart .quantity .wc-block-components-quantity-selector__button {
-	width: 3.25rem;
+	width: var(--product-buy-cell);
+	padding: 0;
 	border: 0;
 	background: transparent;
 	color: inherit;
 	font: inherit;
-	font-size: var(--wp--preset--font-size--large);
+	font-size: var(--wp--preset--font-size--lead);
 	cursor: pointer;
 }
 
 .product-cart .quantity .qty {
-	width: 3.25rem;
-	min-height: 4.125rem;
+	width: var(--product-buy-cell);
+	min-height: 0;
 	padding: 0 !important; /* As above, for WooCommerce's stepper field. */
 	border: 0;
 	background: transparent;
@@ -1745,14 +1782,16 @@ nav.site-header__nav {
 
 .product-cart .single_add_to_cart_button {
 	flex: 1 1 auto;
-	margin-left: var(--wp--preset--spacing--20);
-	min-height: 4.125rem;
-	font-size: var(--wp--preset--font-size--large);
+	margin-left: 0.75rem;
+	min-height: var(--product-buy-row);
+	box-sizing: border-box;
+	font-size: var(--wp--preset--font-size--buy-text);
+	line-height: 1.3; /* With the bridge's padding, inside the 52px row. */
 }
 
 .product-description {
-	margin-top: var(--wp--preset--spacing--40);
-	font-size: var(--wp--preset--font-size--control);
+	margin-top: var(--wp--preset--spacing--30);
+	font-size: var(--wp--preset--font-size--buy-detail);
 }
 
 .product-description > * {
@@ -1760,18 +1799,18 @@ nav.site-header__nav {
 }
 
 .product-details__title {
-	margin-top: var(--wp--preset--spacing--50);
+	margin-top: 2.5rem;
 }
 
 .product-details {
-	margin: var(--wp--preset--spacing--20) 0 0;
+	margin: 0.875rem 0 0;
 }
 
 .product-details table {
 	width: 100%;
 	border-top: var(--wp--custom--line);
 	border-collapse: collapse;
-	font-size: var(--wp--preset--font-size--control);
+	font-size: var(--wp--preset--font-size--buy-detail);
 }
 
 .product-details th,
@@ -1792,8 +1831,9 @@ nav.site-header__nav {
 	text-align: right;
 }
 
+/* The boards' section space, held to 74px under the desktop columns. */
 .product-related {
-	padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--30);
+	padding-block: min(var(--wp--custom--section-space), 4.625rem) 0;
 }
 
 .product-related__head {
@@ -1802,7 +1842,7 @@ nav.site-header__nav {
 	align-items: baseline;
 	justify-content: space-between;
 	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
-	margin-bottom: var(--wp--preset--spacing--40);
+	margin-bottom: 1.25rem;
 }
 
 .product-related__head > * {
@@ -1815,15 +1855,98 @@ nav.site-header__nav {
 
 @media (min-width: 768px) {
 
+	.product-path {
+		padding-block: 1.5rem;
+	}
+
 	.product-layout {
-		grid-template-columns: minmax(0, 690fr) minmax(0, 556fr);
+		grid-template-columns: minmax(0, 344fr) minmax(0, 336fr);
 		align-items: start;
-		column-gap: var(--wp--preset--spacing--60);
+		column-gap: 1.5rem;
 	}
 
 	.product-shades__list {
-		grid-template-columns: repeat(5, minmax(0, 6rem));
-		column-gap: 1.2rem;
+		column-gap: 0.875rem;
+	}
+
+	.product-cart {
+		--product-buy-row: 3.5rem;
+		--product-buy-cell: 2.875rem;
+	}
+
+	.product-related__head {
+		margin-bottom: 1.75rem;
+	}
+}
+
+@media (min-width: 1024px) {
+
+	.product-path {
+		padding-block: 1.8125rem 2rem;
+	}
+
+	.product-layout {
+		grid-template-columns: minmax(0, 690fr) minmax(0, 556fr);
+		column-gap: var(--wp--preset--spacing--60);
+	}
+
+	.product-photos__close {
+		gap: var(--wp--preset--spacing--20);
+		margin-top: var(--wp--preset--spacing--20);
+	}
+
+	.product-price-line {
+		margin-top: var(--wp--preset--spacing--30);
+	}
+
+	.product-shades {
+		margin-top: 2.5rem;
+	}
+
+	.product-shades__label {
+		margin-bottom: var(--wp--preset--spacing--20);
+	}
+
+	.product-shades__list {
+		column-gap: 1.1875rem;
+	}
+
+	.product-shades__link {
+		gap: var(--wp--preset--spacing--10);
+	}
+
+	.product-cart {
+		--product-buy-row: 4.125rem;
+		--product-buy-cell: 3.25rem;
+		margin-top: 2.1875rem;
+	}
+
+	.product-cart .stock {
+		margin-bottom: var(--wp--preset--spacing--20);
+	}
+
+	.product-cart .single_add_to_cart_button {
+		margin-left: var(--wp--preset--spacing--20);
+	}
+
+	.product-description {
+		margin-top: var(--wp--preset--spacing--40);
+	}
+
+	.product-details__title {
+		margin-top: var(--wp--preset--spacing--50);
+	}
+
+	.product-details {
+		margin-top: 1.0625rem;
+	}
+
+	.product-related__head {
+		margin-bottom: 2.5625rem;
+	}
+
+	.product-related .wp-block-post-title {
+		margin-top: 1.25rem;
 	}
 }
 
