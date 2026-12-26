@@ -22,8 +22,8 @@ $loop_and_loom_shop   = wc_get_page_permalink( 'shop' );
 <div class="wp-block-group shop-head__title"><!-- wp:heading {"level":1,"className":"is-style-tight","fontSize":"display"} -->
 <h1 class="wp-block-heading is-style-tight has-display-font-size"><?php echo esc_html( loop_and_loom_shop_title() ); ?></h1>
 <!-- /wp:heading -->
-<!-- wp:paragraph {"className":"shop-head__count","fontSize":"lead"} -->
-<p class="shop-head__count has-lead-font-size"><?php echo esc_html( loop_and_loom_shop_count() ); ?>
+<!-- wp:paragraph {"className":"shop-head__count"} -->
+<p class="shop-head__count"><?php echo esc_html( loop_and_loom_shop_count() ); ?>
 <?php if ( is_search() ) : ?>
 	<a href="<?php echo esc_url( $loop_and_loom_shop ); ?>"><?php esc_html_e( 'Clear search', 'loop-and-loom' ); ?></a>
 <?php endif; ?>
@@ -63,8 +63,8 @@ $loop_and_loom_shop   = wc_get_page_permalink( 'shop' );
 <!-- wp:group {"align":"wide","className":"shop-more","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide shop-more">
 	<?php if ( '' !== $loop_and_loom_more['next'] || '' !== $loop_and_loom_more['previous'] ) : ?>
-<!-- wp:paragraph {"className":"shop-more__links","fontSize":"lead"} -->
-<p class="shop-more__links has-lead-font-size">
+<!-- wp:paragraph {"className":"shop-more__links"} -->
+<p class="shop-more__links">
 		<?php if ( '' !== $loop_and_loom_more['previous'] ) : ?>
 <a href="<?php echo esc_url( $loop_and_loom_more['previous'] ); ?>" rel="prev"><?php esc_html_e( 'Show earlier yarn', 'loop-and-loom' ); ?></a>
 		<?php endif; ?>
@@ -74,8 +74,8 @@ $loop_and_loom_shop   = wc_get_page_permalink( 'shop' );
 </p>
 <!-- /wp:paragraph -->
 	<?php endif; ?>
-<!-- wp:paragraph {"className":"shop-more__shown","fontSize":"medium"} -->
-<p class="shop-more__shown has-medium-font-size"><?php echo esc_html( $loop_and_loom_more['shown'] ); ?></p>
+<!-- wp:paragraph {"className":"shop-more__shown"} -->
+<p class="shop-more__shown"><?php echo esc_html( $loop_and_loom_more['shown'] ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <?php endif; ?>

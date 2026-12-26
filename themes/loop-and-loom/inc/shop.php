@@ -140,7 +140,7 @@ function loop_and_loom_product_tile( int $level, bool $pack ): string {
 	if ( $pack ) {
 		$parts[] = '<!-- wp:yarn-shop/product-pack /-->';
 	}
-	$parts[] = '<!-- wp:woocommerce/product-price {"isDescendentOfQueryLoop":true,"className":"is-style-product-card","fontSize":"control"} /-->';
+	$parts[] = '<!-- wp:woocommerce/product-price {"isDescendentOfQueryLoop":true,"className":"is-style-product-card"} /-->';
 	$parts[] = '<!-- /wp:woocommerce/product-template -->';
 	return implode( "\n", $parts );
 }
