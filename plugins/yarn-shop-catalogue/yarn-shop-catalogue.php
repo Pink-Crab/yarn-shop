@@ -47,6 +47,24 @@ function yarn_shop_catalogue_params(): array {
 }
 
 /**
+ * Drop the price fields the shopper left empty before WooCommerce reads them. The Filters and Sort form always sends
+ * min_price and max_price, and WooCommerce's price filter reads an empty max_price as 0, which lists nothing. A value
+ * that is not a number is dropped too, as yarn_shop_catalogue_params() already ignores it.
+ *
+ * @return void
+ */
+function yarn_shop_catalogue_drop_empty_prices(): void {
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only catalogue filters in a public URL.
+	foreach ( array( 'min_price', 'max_price' ) as $param ) {
+		if ( isset( $_GET[ $param ] ) && ! is_numeric( sanitize_text_field( wp_unslash( $_GET[ $param ] ) ) ) ) {
+			unset( $_GET[ $param ] );
+		}
+	}
+	// phpcs:enable WordPress.Security.NonceVerification.Recommended
+}
+add_action( 'parse_request', 'yarn_shop_catalogue_drop_empty_prices', 0 );
+
+/**
  * Whether a query is the shop, a product category or a product search.
  *
  * @param WP_Query $query Query to test.
