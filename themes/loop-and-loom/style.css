@@ -15,9 +15,9 @@ License: GPL-2.0-or-later
  * and custom values (--wp--custom--*). This file holds only what theme.json
  * cannot express: the header and footer layout, WooCommerce and plugin markup
  * that does not take the element styles, and the page sections.
- * Breakpoints: 600px (WordPress switches the menu to its overlay below it),
- * 782px (WordPress columns stack below it) and 1080px (the header fits on one
- * line from here).
+ * Breakpoints: 480px (the header links spread across one row), 600px
+ * (header spacing), 782px (WordPress columns stack below it) and 1080px (the
+ * header and footer take their desktop layout).
  */
 
 /* Base. */
@@ -78,11 +78,13 @@ html {
 .site-header__bar {
 	position: relative;
 	display: grid;
-	grid-template-columns: auto minmax(0, 1fr) auto;
-	grid-template-areas: "brand actions menu";
+	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-areas:
+		"brand actions"
+		"menu menu";
 	align-items: center;
 	column-gap: var(--wp--preset--spacing--20);
-	min-height: 4.5rem;
+	padding-block: var(--wp--preset--spacing--20) 0;
 }
 
 .site-header__bar > * {
@@ -109,41 +111,22 @@ html {
 	width: 9.375rem;
 }
 
-.site-header__nav {
+/*
+ * Below 1080px the four links sit in their own row under the logo, search and
+ * bag: two by two on a phone, spread edge to edge from 480px.
+ */
+nav.site-header__nav {
 	grid-area: menu;
-	justify-self: end;
+	margin-top: var(--wp--preset--spacing--20);
+	border-top: var(--wp--custom--line);
+	padding-block: var(--wp--preset--spacing--20);
 }
 
 .site-header__nav .wp-block-navigation__container {
-	column-gap: var(--wp--preset--spacing--50);
-	row-gap: var(--wp--preset--spacing--10);
-}
-
-.site-header__nav .wp-block-navigation__responsive-container-open,
-.site-header__nav .wp-block-navigation__responsive-container-close {
-	font-size: var(--wp--preset--font-size--control);
-	font-weight: 600;
-	min-height: 1.5rem;
-}
-
-.site-header__nav .is-menu-open .wp-block-navigation__responsive-container-content {
-	padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
-}
-
-.site-header__nav .is-menu-open .wp-block-navigation__responsive-container-content,
-.site-header__nav .is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__container,
-.site-header__nav .is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation-item {
-	align-items: flex-start;
-}
-
-.site-header__nav .is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__container {
-	gap: var(--wp--preset--spacing--30);
-	font-size: var(--wp--preset--font-size--large);
-}
-
-.site-header__nav .is-menu-open .wp-block-navigation__responsive-container-close {
-	top: var(--wp--preset--spacing--30);
-	right: var(--wp--preset--spacing--30);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--30);
+	width: 100%;
 }
 
 .site-header__actions {
@@ -241,20 +224,16 @@ html {
 	width: min(100%, 26rem);
 }
 
+@media (min-width: 480px) {
+
+	.site-header__nav .wp-block-navigation__container {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+	}
+}
+
 @media (min-width: 600px) {
-
-	.site-header__bar {
-		grid-template-columns: auto minmax(0, 1fr);
-		grid-template-areas:
-			"brand actions"
-			"menu menu";
-		row-gap: var(--wp--preset--spacing--10);
-		padding-block: var(--wp--preset--spacing--20);
-	}
-
-	.site-header__nav {
-		justify-self: start;
-	}
 
 	.site-header__actions .wp-block-navigation__container {
 		column-gap: var(--wp--preset--spacing--50);
@@ -274,8 +253,18 @@ html {
 		padding-block: 0;
 	}
 
-	.site-header__nav {
+	nav.site-header__nav {
+		margin-top: 0;
+		border-top: 0;
+		padding-block: 0;
 		justify-self: center;
+	}
+
+	.site-header__nav .wp-block-navigation__container {
+		display: flex;
+		flex-wrap: nowrap;
+		justify-content: center;
+		column-gap: var(--wp--preset--spacing--50);
 	}
 
 	.site-brand__wide {
@@ -370,7 +359,7 @@ html {
 	margin-block: 0;
 }
 
-@media (min-width: 782px) {
+@media (min-width: 1080px) {
 
 	.site-footer__inner {
 		padding-top: var(--wp--preset--spacing--50);
@@ -606,6 +595,16 @@ html {
 	.home-cover img {
 		aspect-ratio: 1440 / 568;
 	}
+
+	/* Two photos side by side under the text; 782px puts the text beside them. */
+	.home-range--views {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--20);
+	}
+
+	.home-range--views .home-range__head {
+		grid-column: 1 / -1;
+	}
 }
 
 @media (min-width: 782px) {
@@ -630,6 +629,7 @@ html {
 	}
 
 	.home-range--views .home-range__head {
+		grid-column: auto;
 		gap: var(--wp--preset--spacing--30);
 		align-content: center;
 		justify-items: start;
@@ -1250,7 +1250,7 @@ html {
 	}
 
 	.product-shades__list {
-		grid-template-columns: repeat(5, 6rem);
+		grid-template-columns: repeat(5, minmax(0, 6rem));
 		column-gap: 1.2rem;
 	}
 }
