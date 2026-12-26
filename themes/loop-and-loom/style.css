@@ -22,7 +22,7 @@ License: GPL-2.0-or-later
  * Mobile first: the base rules are the 390 phone design and work from 320px.
  * min-width queries grow the layout at these breakpoints only:
  *   480px   large phones (the company lines join in the footer)
- *   600px   small tablets (product tiles three across)
+ *   600px   small tablets (the shop's filter panels)
  *   768px   tablet: one header row with the search field, footer columns
  *   1024px  desktop: the links in the header bar, the desktop footer
  *   1280px  the full-size logo and the desktop link spacing
@@ -710,14 +710,10 @@ nav.site-header__nav {
 }
 
 /*
- * Product tiles, on the front page and the shop archives: the product's
- * photograph on a stone square, then its name, pack line and price, centred.
+ * Product tiles, on the front page, the shop archives and the product page's
+ * related yarns: the product's photograph on a stone square, then its name,
+ * pack line and price, centred. Each list sets its own columns and gaps.
  */
-.product-tiles .wc-block-product-template {
-	grid-template-columns: minmax(0, 1fr);
-	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
-}
-
 .product-tiles .wc-block-product {
 	text-align: center;
 }
@@ -759,20 +755,6 @@ nav.site-header__nav {
 /* The amount inside takes the tile's size; WooCommerce sizes it apart. */
 .product-tiles .wc-block-components-product-price {
 	font-size: inherit;
-}
-
-@media (min-width: 600px) {
-
-	.product-tiles .wc-block-product-template {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-}
-
-@media (min-width: 768px) {
-
-	.product-tiles .wc-block-product-template {
-		gap: var(--wp--preset--spacing--50) var(--wp--custom--gutter);
-	}
 }
 
 /*
