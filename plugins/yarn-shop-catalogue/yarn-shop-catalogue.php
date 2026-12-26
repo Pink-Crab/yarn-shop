@@ -104,6 +104,25 @@ add_action(
 );
 
 /**
+ * Keep filtered and sorted archive URLs out of the crawl; the unfiltered shop, range archives and their pages stay
+ * open. WooCommerce's own lines (add-to-cart) are left as they are.
+ *
+ * @param string          $output    Robots.txt text.
+ * @param bool|int|string $is_public Whether the site asks to be indexed (the blog_public option).
+ * @return string
+ */
+function yarn_shop_catalogue_robots( string $output, $is_public ): string {
+	if ( ! (bool) $is_public ) {
+		return $output;
+	}
+	foreach ( array( 'fibre', 'min_price', 'max_price', 'sold', 'orderby' ) as $param ) {
+		$output .= 'Disallow: /*?*' . $param . "\n";
+	}
+	return $output;
+}
+add_filter( 'robots_txt', 'yarn_shop_catalogue_robots', 20, 2 );
+
+/**
  * Count published products matching the current choices.
  *
  * @param array{sold: bool, fibre: string[], min_price: string, max_price: string, search: string} $params Filter choices.
@@ -200,7 +219,62 @@ function yarn_shop_catalogue_field( string $type, string $id, string $name, stri
 }
 
 /**
- * Render the archive filter form.
+ * The sort orders a shopper can pick, as WooCommerce offers them (the woocommerce_catalog_orderby filter still
+ * applies), with relevance first on a search.
+ *
+ * @return array<string, string> Labels by orderby value.
+ */
+function yarn_shop_catalogue_sort_options(): array {
+	$options = array(
+		'menu_order' => __( 'Shop order', 'yarn-shop-catalogue' ),
+		'popularity' => __( 'Most popular', 'yarn-shop-catalogue' ),
+		'rating'     => __( 'Best rated', 'yarn-shop-catalogue' ),
+		'date'       => __( 'Newest', 'yarn-shop-catalogue' ),
+		'price'      => __( 'Price, low to high', 'yarn-shop-catalogue' ),
+		'price-desc' => __( 'Price, high to low', 'yarn-shop-catalogue' ),
+	);
+	if ( 'no' === get_option( 'woocommerce_enable_review_rating' ) ) {
+		unset( $options['rating'] );
+	}
+	if ( '' !== yarn_shop_catalogue_params()['search'] ) {
+		$options = array( 'relevance' => __( 'Best match', 'yarn-shop-catalogue' ) ) + $options;
+	}
+	$options = apply_filters( 'woocommerce_catalog_orderby', $options );
+	return is_array( $options ) ? array_map( 'strval', $options ) : array();
+}
+
+/**
+ * The sort order in use: the shopper's choice when it is one on offer, otherwise the shop's default.
+ *
+ * @param array<string, string> $options Sort options from yarn_shop_catalogue_sort_options().
+ * @return string
+ */
+function yarn_shop_catalogue_current_sort( array $options ): string {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only sort order in a public URL.
+	$chosen = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : '';
+	if ( isset( $options[ $chosen ] ) ) {
+		return $chosen;
+	}
+	$default = '' !== yarn_shop_catalogue_params()['search'] ? 'relevance' : (string) get_option( 'woocommerce_default_catalog_orderby', 'menu_order' );
+	return isset( $options[ $default ] ) ? $default : (string) array_key_first( $options );
+}
+
+/**
+ * One control in the filter and sort bar: a disclosure whose summary opens a panel. The two share a name, so opening
+ * one closes the other.
+ *
+ * @param string $kind  Control name, used in the class (filters, sort).
+ * @param string $label Summary text, plain.
+ * @param string $panel Panel markup, escaped where it was built.
+ * @return string
+ */
+function yarn_shop_catalogue_menu( string $kind, string $label, string $panel ): string {
+	return '<details class="yarn-shop-filters__menu yarn-shop-filters__menu--' . esc_attr( $kind ) . '" name="yarn-shop-controls"><summary class="yarn-shop-filters__toggle">' . esc_html( $label ) . '</summary><div class="yarn-shop-filters__panel">' . $panel . '</div></details>';
+}
+
+/**
+ * Render the archive filter and sort bar: Filters (fibre, price, availability) and Sort by, each a disclosure over one
+ * GET form, so every choice is a plain URL and works without scripts.
  *
  * @return string
  */
@@ -208,37 +282,8 @@ function yarn_shop_catalogue_render_filters(): string {
 	if ( ! function_exists( 'wc_get_page_id' ) ) {
 		return '';
 	}
-	$params  = yarn_shop_catalogue_params();
-	$current = get_queried_object();
-	$yarn    = get_term_by( 'slug', 'yarn', 'product_cat' );
-	$acc     = get_term_by( 'slug', 'accessories', 'product_cat' );
-	$kinds   = array(
-		array(
-			'label'  => __( 'All finds', 'yarn-shop-catalogue' ),
-			'url'    => yarn_shop_catalogue_kind_url( 'shop' ),
-			'count'  => yarn_shop_catalogue_count( $params ),
-			'active' => ! ( $current instanceof WP_Term ),
-		),
-	);
-	foreach ( array( $yarn, $acc ) as $term ) {
-		if ( $term instanceof WP_Term ) {
-			$kinds[] = array(
-				'label'  => $term->name,
-				'url'    => yarn_shop_catalogue_kind_url( $term ),
-				'count'  => yarn_shop_catalogue_count(
-					$params,
-					array(
-						array(
-							'taxonomy' => 'product_cat',
-							'field'    => 'term_id',
-							'terms'    => array( $term->term_id ),
-						),
-					)
-				),
-				'active' => $current instanceof WP_Term && $current->term_id === $term->term_id,
-			);
-		}
-	}
+	$params     = yarn_shop_catalogue_params();
+	$current    = get_queried_object();
 	$kind_scope = array();
 	if ( $current instanceof WP_Term && 'product_cat' === $current->taxonomy ) {
 		$kind_scope[] = array(
@@ -249,33 +294,27 @@ function yarn_shop_catalogue_render_filters(): string {
 	}
 
 	$action = $current instanceof WP_Term ? get_term_link( $current ) : get_permalink( wc_get_page_id( 'shop' ) );
-	$out    = '<form ' . get_block_wrapper_attributes( array( 'class' => 'yarn-shop-filters' ) ) . ' method="get" action="' . esc_url( is_string( $action ) ? $action : (string) wc_get_page_permalink( 'shop' ) ) . '" aria-label="' . esc_attr__( 'Filter finds', 'yarn-shop-catalogue' ) . '">';
-	$out   .= '<h2 class="yarn-shop-filters__title">' . esc_html__( 'Filter', 'yarn-shop-catalogue' ) . '</h2>';
-	if ( '' !== $params['search'] ) {
-		$out .= '<input type="hidden" name="s" value="' . esc_attr( $params['search'] ) . '"><input type="hidden" name="post_type" value="product">';
-	}
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Sort order is carried through the filter form.
-	$orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : '';
-	if ( '' !== $orderby ) {
-		$out .= '<input type="hidden" name="orderby" value="' . esc_attr( $orderby ) . '">';
+	$action = is_string( $action ) ? $action : (string) wc_get_page_permalink( 'shop' );
+	$keep   = '' !== $params['search'] ? array(
+		's'         => $params['search'],
+		'post_type' => 'product',
+	) : array();
+	$out    = '<form ' . get_block_wrapper_attributes( array( 'class' => 'yarn-shop-filters' ) ) . ' method="get" action="' . esc_url( $action ) . '" aria-label="' . esc_attr__( 'Filter and sort', 'yarn-shop-catalogue' ) . '">';
+	foreach ( $keep as $name => $value ) {
+		$out .= '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
 	}
 
-	$out .= '<nav class="yarn-shop-filters__group" aria-label="' . esc_attr__( 'Kind', 'yarn-shop-catalogue' ) . '"><h3>' . esc_html__( 'Kind', 'yarn-shop-catalogue' ) . '</h3><ul>';
-	foreach ( $kinds as $kind ) {
-		$out .= '<li><a href="' . esc_url( $kind['url'] ) . '"' . ( $kind['active'] ? ' aria-current="page"' : '' ) . '>' . esc_html( $kind['label'] ) . '</a> <span class="yarn-shop-filters__count">' . esc_html( (string) $kind['count'] ) . '</span></li>';
-	}
-	$out .= '</ul></nav>';
-
-	$fibres = get_terms(
+	$filters = '';
+	$fibres  = get_terms(
 		array(
 			'taxonomy'   => 'pa_fibre-material',
 			'hide_empty' => true,
 		)
 	);
 	if ( is_array( $fibres ) && count( $fibres ) > 0 ) {
-		$out .= '<fieldset class="yarn-shop-filters__group"><legend>' . esc_html__( 'Fibre', 'yarn-shop-catalogue' ) . '</legend>';
+		$filters .= '<fieldset class="yarn-shop-filters__group"><legend>' . esc_html__( 'Fibre', 'yarn-shop-catalogue' ) . '</legend>';
 		foreach ( $fibres as $fibre ) {
-			$count = yarn_shop_catalogue_count(
+			$count    = yarn_shop_catalogue_count(
 				$params,
 				array_merge(
 					$kind_scope,
@@ -289,7 +328,7 @@ function yarn_shop_catalogue_render_filters(): string {
 				),
 				false
 			);
-			$out  .= yarn_shop_catalogue_field(
+			$filters .= yarn_shop_catalogue_field(
 				'checkbox',
 				'fibre-' . $fibre->slug,
 				'fibre[]',
@@ -301,24 +340,36 @@ function yarn_shop_catalogue_render_filters(): string {
 				)
 			);
 		}
-		$out .= '</fieldset>';
+		$filters .= '</fieldset>';
 	}
 
-	$out        .= '<fieldset class="yarn-shop-filters__group yarn-shop-filters__price"><legend>' . esc_html__( 'Price (£)', 'yarn-shop-catalogue' ) . '</legend>';
+	$filters    .= '<fieldset class="yarn-shop-filters__group yarn-shop-filters__price"><legend>' . esc_html__( 'Price (£)', 'yarn-shop-catalogue' ) . '</legend>';
 	$price_attrs = array(
 		'inputmode' => 'decimal',
 		'min'       => '0',
 		'step'      => '0.5',
 	);
-	$out        .= yarn_shop_catalogue_field( 'number', 'yarn-min-price', 'min_price', __( 'From', 'yarn-shop-catalogue' ), $params['min_price'], array( 'attrs' => $price_attrs ) );
-	$out        .= yarn_shop_catalogue_field( 'number', 'yarn-max-price', 'max_price', __( 'To', 'yarn-shop-catalogue' ), $params['max_price'], array( 'attrs' => $price_attrs ) ) . '</fieldset>';
+	$filters    .= yarn_shop_catalogue_field( 'number', 'yarn-min-price', 'min_price', __( 'From', 'yarn-shop-catalogue' ), $params['min_price'], array( 'attrs' => $price_attrs ) );
+	$filters    .= yarn_shop_catalogue_field( 'number', 'yarn-max-price', 'max_price', __( 'To', 'yarn-shop-catalogue' ), $params['max_price'], array( 'attrs' => $price_attrs ) ) . '</fieldset>';
 
-	$out .= '<fieldset class="yarn-shop-filters__group"><legend>' . esc_html__( 'Availability', 'yarn-shop-catalogue' ) . '</legend>';
-	$out .= yarn_shop_catalogue_field( 'checkbox', 'yarn-sold', 'sold', __( 'Include sold finds', 'yarn-shop-catalogue' ), '1', array( 'checked' => $params['sold'] ) ) . '</fieldset>';
+	$filters .= '<fieldset class="yarn-shop-filters__group"><legend>' . esc_html__( 'Availability', 'yarn-shop-catalogue' ) . '</legend>';
+	$filters .= yarn_shop_catalogue_field( 'checkbox', 'yarn-sold', 'sold', __( 'Include sold products', 'yarn-shop-catalogue' ), '1', array( 'checked' => $params['sold'] ) ) . '</fieldset>';
+	$filters .= '<p class="yarn-shop-filters__actions"><button type="submit" class="yarn-shop-button wp-element-button">' . esc_html__( 'Apply filters', 'yarn-shop-catalogue' ) . '</button> <a href="' . esc_url( add_query_arg( $keep, $action ) ) . '">' . esc_html__( 'Clear filters', 'yarn-shop-catalogue' ) . '</a></p>';
 
-	$clear = $current instanceof WP_Term ? $action : get_permalink( wc_get_page_id( 'shop' ) );
-	$out  .= '<p class="yarn-shop-filters__actions"><button type="submit" class="yarn-shop-button wp-element-button">' . esc_html__( 'Apply filters', 'yarn-shop-catalogue' ) . '</button> <a href="' . esc_url( is_string( $clear ) ? $clear : '' ) . '">' . esc_html__( 'Clear filters', 'yarn-shop-catalogue' ) . '</a></p></form>';
-	return $out;
+	$active = count( $params['fibre'] ) + ( '' !== $params['min_price'] || '' !== $params['max_price'] ? 1 : 0 ) + ( $params['sold'] ? 1 : 0 );
+	/* translators: %d: number of filters in use. */
+	$out .= yarn_shop_catalogue_menu( 'filters', $active > 0 ? sprintf( __( 'Filters (%d)', 'yarn-shop-catalogue' ), $active ) : __( 'Filters', 'yarn-shop-catalogue' ), $filters );
+
+	$options = yarn_shop_catalogue_sort_options();
+	$chosen  = yarn_shop_catalogue_current_sort( $options );
+	$sort    = '<fieldset class="yarn-shop-filters__group"><legend class="screen-reader-text">' . esc_html__( 'Sort by', 'yarn-shop-catalogue' ) . '</legend>';
+	foreach ( $options as $value => $label ) {
+		$sort .= yarn_shop_catalogue_field( 'radio', 'yarn-sort-' . $value, 'orderby', $label, $value, array( 'checked' => $chosen === $value ) );
+	}
+	$sort .= '</fieldset><p class="yarn-shop-filters__actions"><button type="submit" class="yarn-shop-button wp-element-button">' . esc_html__( 'Sort', 'yarn-shop-catalogue' ) . '</button></p>';
+	$out  .= yarn_shop_catalogue_menu( 'sort', __( 'Sort by', 'yarn-shop-catalogue' ), $sort );
+
+	return $out . '</form>';
 }
 
 /**

@@ -28,7 +28,7 @@ $loop_and_loom_cover_block = array(
 );
 
 if ( null !== $loop_and_loom_melange ) {
-	// Three in-stock colours of the range, as product tiles (their tile photographs are chosen in inc/home.php).
+	// Three in-stock colours of the range, as product tiles (their tile photographs are chosen in inc/shop.php).
 	$loop_and_loom_tiles_block  = array(
 		'queryId'       => 1,
 		'query'         => array(
@@ -55,7 +55,7 @@ if ( null !== $loop_and_loom_melange ) {
 			'columns'       => 3,
 			'shrinkColumns' => true,
 		),
-		'className'     => 'home-tiles',
+		'className'     => 'product-tiles',
 	);
 	$loop_and_loom_count        = $loop_and_loom_melange['count'];
 	$loop_and_loom_words        = loop_and_loom_count_words( $loop_and_loom_count );
@@ -111,7 +111,7 @@ if ( null !== $loop_and_loom_cotton ) {
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 <!-- wp:woocommerce/product-collection <?php echo wp_json_encode( $loop_and_loom_tiles_block ); ?> -->
-<div class="wp-block-woocommerce-product-collection home-tiles"><!-- wp:woocommerce/product-template -->
+<div class="wp-block-woocommerce-product-collection product-tiles"><!-- wp:woocommerce/product-template -->
 <!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","isDescendentOfQueryLoop":true,"scale":"contain"} /-->
 <!-- wp:post-title {"level":3,"isLink":true,"className":"is-style-product-card","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
 <!-- wp:woocommerce/product-price {"isDescendentOfQueryLoop":true,"className":"is-style-product-card","fontSize":"control"} /-->

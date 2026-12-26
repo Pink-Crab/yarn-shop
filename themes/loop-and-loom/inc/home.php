@@ -170,34 +170,3 @@ function loop_and_loom_home_views( array $range ): array {
 		),
 	);
 }
-
-/**
- * Show each product's tile photograph, when one is chosen, inside the front page's product collections
- * (class home-tiles); everywhere else products keep their own main photograph.
- *
- * @param int|string $image_id Product image ID.
- * @param WC_Product $product  Product.
- * @return int|string
- */
-function loop_and_loom_tile_photo( $image_id, $product ) {
-	$tiles = $product instanceof WC_Product ? loop_and_loom_view_photos( 'tile' ) : array();
-	return $product instanceof WC_Product && isset( $tiles[ $product->get_id() ] ) ? $tiles[ $product->get_id() ][0] : $image_id;
-}
-
-add_filter(
-	'render_block_data',
-	function ( $block ) {
-		if ( 'woocommerce/product-collection' === $block['blockName'] && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'home-tiles' ) ) {
-			add_filter( 'woocommerce_product_get_image_id', 'loop_and_loom_tile_photo', 10, 2 );
-		}
-		return $block;
-	}
-);
-
-add_filter(
-	'render_block_woocommerce/product-collection',
-	function ( $content ) {
-		remove_filter( 'woocommerce_product_get_image_id', 'loop_and_loom_tile_photo', 10 );
-		return $content;
-	}
-);

@@ -1,6 +1,7 @@
 <?php
 /**
- * Theme setup, styles and the live shop links in the navigation; the front page data is in inc/home.php.
+ * Theme setup, styles and the live shop links in the navigation; the front page data is in inc/home.php, the shop
+ * archive data and the product tile photographs in inc/shop.php.
  *
  * @package Loop_And_Loom
  */
@@ -10,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_theme_file_path( 'inc/home.php' );
+require_once get_theme_file_path( 'inc/shop.php' );
 
 add_action(
 	'wp_enqueue_scripts',

@@ -168,7 +168,11 @@ html {
 .stocked-yarn-nav .current-menu-item > .wp-block-navigation-item__content,
 .site-header__search .wp-block-search__button:hover,
 .site-header__search .wp-block-search__button:focus-visible,
-.site-footer__email a {
+.site-footer__email a,
+.shop-ranges a:hover,
+.shop-ranges a:focus-visible,
+.shop-ranges a[aria-current="page"],
+.shop-more__links a {
 	text-decoration: underline;
 	text-decoration-thickness: 2px;
 	text-underline-offset: 0.3em;
@@ -420,9 +424,7 @@ html {
  * One field look for every form control the theme and the catalogue plugin
  * print.
  */
-.yarn-shop-page-search input[type="search"],
 .yarn-shop-filters input[type="number"],
-.shop-toolbar select,
 .woocommerce .quantity .qty {
 	min-height: var(--wp--custom--control-height);
 	padding: 0 0.75rem;
@@ -452,6 +454,67 @@ html {
 .section-rule {
 	padding-bottom: 0.75rem;
 	border-bottom: var(--wp--custom--line);
+}
+
+/*
+ * Product tiles, on the front page and the shop archives: the product's
+ * photograph on a stone square, then its name, pack line and price, centred.
+ */
+.product-tiles .wc-block-product-template {
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
+}
+
+.product-tiles .wc-block-product {
+	text-align: center;
+}
+
+.product-tiles .wc-block-product > * {
+	margin-block: 0;
+}
+
+.product-tiles .wc-block-components-product-image {
+	margin-bottom: 0;
+}
+
+.product-tiles .wc-block-components-product-image img {
+	width: 100%;
+	aspect-ratio: 1;
+	padding: 15%;
+	box-sizing: border-box;
+}
+
+.product-tiles .wp-block-post-title {
+	margin-top: 1.25rem;
+}
+
+.product-tiles .yarn-shop-fact {
+	margin-top: 0.25rem;
+	font-size: var(--wp--preset--font-size--control);
+}
+
+.product-tiles .wp-block-woocommerce-product-price,
+.product-tiles .yarn-shop-sold-price {
+	margin-top: 0.25rem;
+	font-size: var(--wp--preset--font-size--control);
+}
+
+.product-tiles .wp-block-woocommerce-product-price {
+	font-weight: 500;
+}
+
+@media (min-width: 600px) {
+
+	.product-tiles .wc-block-product-template {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 782px) {
+
+	.product-tiles .wc-block-product-template {
+		gap: var(--wp--preset--spacing--50) var(--wp--custom--gutter);
+	}
 }
 
 /*
@@ -507,30 +570,6 @@ html {
 	font-weight: 600;
 }
 
-.home-tiles .wc-block-product-template {
-	grid-template-columns: minmax(0, 1fr);
-	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
-}
-
-.home-tiles .wc-block-product {
-	text-align: center;
-}
-
-.home-tiles .wc-block-components-product-image {
-	margin-bottom: 0;
-}
-
-.home-tiles .wc-block-components-product-image img {
-	width: 100%;
-	aspect-ratio: 1;
-	padding: 15%;
-	box-sizing: border-box;
-}
-
-.home-tiles .wp-block-woocommerce-product-price {
-	font-weight: 500;
-}
-
 .home-range__more {
 	font-weight: 600;
 	text-align: center;
@@ -566,10 +605,6 @@ html {
 	.home-cover img {
 		aspect-ratio: 1440 / 568;
 	}
-
-	.home-tiles .wc-block-product-template {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
 }
 
 @media (min-width: 782px) {
@@ -585,10 +620,6 @@ html {
 
 	.home-range--tiles .home-range__action {
 		justify-content: flex-end;
-	}
-
-	.home-tiles .wc-block-product-template {
-		gap: var(--wp--preset--spacing--40) var(--wp--custom--gutter);
 	}
 
 	.home-range--views {
@@ -610,47 +641,167 @@ html {
 }
 
 /*
- * Shop archive: search, filters, toolbar and the product grid (its own
- * design follows in the Shop task).
+ * Shop archives (all yarn, a range, product search): the heading and live
+ * count with the Filters and Sort by controls beside them, the range row, the
+ * tiles, then the way to the next page.
  */
-.shop-intro {
-	margin: var(--wp--preset--spacing--40) 0 var(--wp--preset--spacing--30);
+.shop-main > * {
+	margin-block: 0;
 }
 
-.shop-intro h1 {
-	margin: 0.25rem 0 0.5rem;
-}
-
-.yarn-shop-page-search {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--wp--preset--spacing--10);
-	align-items: end;
-	max-width: 36rem;
-	margin: var(--wp--preset--spacing--20) 0 var(--wp--preset--spacing--10);
-}
-
-.yarn-shop-page-search label {
-	flex-basis: 100%;
-	font-weight: 600;
-}
-
-.yarn-shop-page-search input[type="search"] {
-	flex: 1 1 14rem;
-}
-
-.yarn-shop-search-note {
-	margin: 0.5rem 0 0;
-}
-
-.shop-layout {
-	gap: var(--wp--preset--spacing--50);
-	padding-top: var(--wp--preset--spacing--30);
+.shop-head {
+	display: grid;
+	grid-template-areas:
+		"title"
+		"controls"
+		"ranges";
+	gap: var(--wp--preset--spacing--30);
+	padding-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
 	border-top: var(--wp--custom--line);
 }
 
-.yarn-shop-filters__title {
-	margin: 0 0 var(--wp--preset--spacing--20);
+.shop-head > * {
+	margin-block: 0;
+}
+
+.shop-head__title {
+	grid-area: title;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var(--wp--preset--spacing--50);
+}
+
+.shop-head__title > * {
+	margin-block: 0;
+}
+
+.shop-head__title h1 {
+	letter-spacing: -0.04em;
+}
+
+.shop-head .yarn-shop-filters {
+	grid-area: controls;
+}
+
+.shop-ranges {
+	grid-area: ranges;
+}
+
+.shop-ranges ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--wp--preset--font-size--control);
+}
+
+.shop-ranges a {
+	display: inline-block;
+	min-height: 1.5rem;
+	text-decoration: none;
+}
+
+.shop-ranges a[aria-current="page"] {
+	font-weight: 600;
+}
+
+/*
+ * Shop photographs are framed shots, not cut-outs, so they take more of the
+ * tile; a phone shows two tiles a row with smaller names.
+ */
+.shop-collection .wc-block-product-template {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: var(--wp--preset--spacing--20);
+}
+
+.shop-collection .wc-block-components-product-image img {
+	padding: 9%;
+}
+
+.shop-collection .wp-block-post-title,
+.shop-collection .yarn-shop-fact,
+.shop-collection .wp-block-woocommerce-product-price,
+.shop-collection .yarn-shop-sold-price {
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+.shop-collection .wp-block-post-title {
+	margin-top: 0.75rem;
+}
+
+.shop-description {
+	max-width: 46rem;
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+
+/*
+ * Filters and Sort by: each summary opens its panel below the bar; the panels
+ * are one GET form from the catalogue plugin.
+ */
+.yarn-shop-filters {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.yarn-shop-filters__menu + .yarn-shop-filters__menu {
+	margin-left: var(--wp--preset--spacing--40);
+	padding-left: var(--wp--preset--spacing--40);
+	border-left: var(--wp--custom--line);
+}
+
+.yarn-shop-filters__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 1.5rem;
+	font-size: var(--wp--preset--font-size--control);
+	font-weight: 600;
+	list-style: none;
+	cursor: pointer;
+}
+
+.yarn-shop-filters__toggle::-webkit-details-marker {
+	display: none;
+}
+
+.yarn-shop-filters__toggle::before,
+.yarn-shop-filters__toggle::after {
+	background: currentcolor;
+}
+
+.yarn-shop-filters__menu--filters .yarn-shop-filters__toggle::before {
+	content: "";
+	width: 1.5rem;
+	height: 1.125rem;
+	mask: url(assets/images/filters.svg) center / contain no-repeat;
+}
+
+.yarn-shop-filters__menu--sort .yarn-shop-filters__toggle::after {
+	content: "";
+	width: 1rem;
+	height: 0.5rem;
+	mask: url(assets/images/chevron-down.svg) center / contain no-repeat;
+	transition: transform 0.2s;
+}
+
+.yarn-shop-filters__menu--sort[open] .yarn-shop-filters__toggle::after {
+	transform: rotate(180deg);
+}
+
+.yarn-shop-filters__panel {
+	position: absolute;
+	top: calc(100% + var(--wp--preset--spacing--20));
+	left: 0;
+	z-index: var(--wp--custom--layer--popover);
+	width: min(24rem, 100%);
+	padding: var(--wp--preset--spacing--30);
+	box-sizing: border-box;
+	border: 1px solid var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--base);
 }
 
 .yarn-shop-filters__group {
@@ -660,29 +811,18 @@ html {
 	border-bottom: var(--wp--custom--line);
 }
 
-.yarn-shop-filters__group h3,
 .yarn-shop-filters__group legend {
 	margin: 0 0 0.5rem;
 	padding: 0;
+	font-weight: 600;
 }
 
-.yarn-shop-filters ul {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.yarn-shop-filters li,
 .yarn-shop-filters__group p {
 	display: flex;
 	gap: 0.5rem;
 	align-items: center;
 	min-height: 1.75rem;
 	margin: 0 0 0.4rem;
-}
-
-.yarn-shop-filters a[aria-current="page"] {
-	font-weight: 700;
 }
 
 .yarn-shop-filters__count {
@@ -693,29 +833,24 @@ html {
 	width: 7.125rem;
 }
 
-.yarn-shop-filters input[type="checkbox"] {
+.yarn-shop-filters__price label {
+	min-width: 3rem;
+}
+
+.yarn-shop-filters input[type="checkbox"],
+.yarn-shop-filters input[type="radio"] {
 	width: 1.1rem;
 	height: 1.1rem;
+	margin: 0;
 	accent-color: var(--wp--preset--color--contrast);
 }
 
 .yarn-shop-filters__actions {
+	display: flex;
 	flex-wrap: wrap;
-}
-
-.shop-toolbar {
-	margin-bottom: 1.25rem;
-}
-
-.shop-collection .wc-block-product-template {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--20);
-}
-
-.shop-collection .wc-block-components-product-image img {
-	width: 100%;
-	aspect-ratio: 1;
-	object-fit: contain;
+	gap: var(--wp--preset--spacing--20);
+	align-items: center;
+	margin: 0;
 }
 
 .yarn-shop-fact {
@@ -727,26 +862,78 @@ html {
 	font-weight: 700;
 }
 
-.wp-block-query-pagination {
-	gap: var(--wp--preset--spacing--20);
-	margin-top: var(--wp--preset--spacing--40);
-	padding-top: 1.25rem;
-	border-top: var(--wp--custom--line);
+.collection-empty {
+	padding-block: var(--wp--preset--spacing--40);
+	text-align: center;
 }
 
-.collection-empty {
-	padding: var(--wp--preset--spacing--40) 0;
+.collection-empty > * {
+	margin-block: 0 var(--wp--preset--spacing--20);
+}
+
+.shop-more {
+	padding-top: var(--wp--preset--spacing--60);
+	text-align: center;
+}
+
+.shop-more > * {
+	margin-block: 0;
+}
+
+.shop-more__links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--50);
+	font-weight: 600;
+}
+
+.shop-more__shown {
+	margin-top: var(--wp--preset--spacing--20);
+}
+
+@media (min-width: 600px) {
+
+	.shop-collection .wc-block-product-template {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.shop-collection .wp-block-post-title {
+		margin-top: 1.25rem;
+		font-size: var(--wp--preset--font-size--large);
+	}
+
+	.shop-collection .yarn-shop-fact,
+	.shop-collection .wp-block-woocommerce-product-price,
+	.shop-collection .yarn-shop-sold-price {
+		font-size: var(--wp--preset--font-size--control);
+	}
+
+	.yarn-shop-filters__panel {
+		left: auto;
+		right: 0;
+		width: 24rem;
+	}
 }
 
 @media (min-width: 782px) {
 
-	.wp-block-columns.shop-layout > .wp-block-column.shop-layout__filters {
-		flex: 0 0 15rem;
+	.shop-head {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas:
+			"title controls"
+			"ranges ranges";
+		row-gap: var(--wp--preset--spacing--40);
+		column-gap: var(--wp--preset--spacing--40);
+		padding-bottom: var(--wp--preset--spacing--50);
+	}
+
+	.shop-head .yarn-shop-filters {
+		align-self: center;
 	}
 
 	.shop-collection .wc-block-product-template {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--wp--preset--spacing--40) 1.625rem;
+		column-gap: var(--wp--custom--gutter);
 	}
 }
 
