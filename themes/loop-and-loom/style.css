@@ -771,9 +771,14 @@ nav.site-header__nav {
 }
 
 /*
- * Front page: the cover photograph, then one block per featured range with
- * its heading, copy and action, and either product tiles or two photographs.
- * At desktop width the range head shares the tiles' three columns.
+ * Front page, from the 390 phone board up: the cover photograph, then one
+ * block per featured range. Phone: each range stacks its heading, copy and a
+ * full-width action; the Melange tiles are a sideways row with the third tile
+ * waiting off the edge, and Vintage Cotton shows its two photographs side by
+ * side with its action under them. 768px: the Melange heading takes the left
+ * half, tiles three across. 1024px: the desktop board, with the range head
+ * across the tiles' three columns and the Vintage Cotton copy beside its
+ * photographs.
  */
 
 /*
@@ -798,31 +803,26 @@ nav.site-header__nav {
 .home-cover img {
 	display: block;
 	width: 100%;
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 3 / 2;
 	object-fit: cover;
 }
 
 .home-range {
 	display: grid;
-	gap: var(--wp--preset--spacing--40);
-	padding-top: var(--wp--preset--spacing--50);
+	padding-top: 2.5rem;
 }
 
-.home-range > * {
+.home-range > *,
+.home-range__head > * {
 	margin-block: 0;
 }
 
 .home-range__head {
 	display: grid;
-	gap: var(--wp--preset--spacing--20);
-	align-items: center;
-}
-
-.home-range__head > * {
-	margin-block: 0;
 }
 
 .home-range__copy {
+	margin-top: var(--wp--preset--spacing--10);
 	line-height: 1.42;
 }
 
@@ -830,9 +830,52 @@ nav.site-header__nav {
 	font-weight: 600;
 }
 
+.home-range__action {
+	margin-top: 1.25rem;
+}
+
+/* Phone actions run the full width of the gutter. */
+.home-range__action .wp-block-button,
+.home-range__action .wp-block-button__link {
+	width: 100%;
+}
+
+/*
+ * The Melange tiles: a row that scrolls sideways, running out to the right
+ * edge of the screen. Each tile is 68% of the gutter's width less the gap, at
+ * most 16rem, so the next tile shows; the row's end padding lets the last tile
+ * settle on the gutter. Every tile is a link, so the keyboard scrolls the row
+ * too.
+ */
+.home-range--tiles .product-tiles {
+	margin-top: var(--wp--preset--spacing--40);
+	margin-right: calc(-1 * var(--wp--custom--page-gutter));
+}
+
+.home-range--tiles .wc-block-product-template {
+	display: flex;
+	gap: 0.75rem;
+	padding-right: var(--wp--custom--page-gutter);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.home-range--tiles .wc-block-product {
+	flex: 0 0 min(calc((100% - 0.75rem) * 0.68), 16rem);
+	scroll-snap-align: start;
+	text-align: start;
+}
+
+.home-range--tiles .wp-block-post-title {
+	margin-top: 0.75rem;
+	text-wrap: balance;
+}
+
 .home-range__more {
+	margin-top: var(--wp--preset--spacing--30);
 	font-weight: 600;
-	text-align: center;
 }
 
 .home-range__more a {
@@ -840,74 +883,193 @@ nav.site-header__nav {
 	text-underline-offset: 0.3em;
 }
 
+/*
+ * Vintage Cotton: the head's heading, copy and action join the range's own
+ * grid, so the two photographs sit between the copy and the action.
+ */
+.home-range--views {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 0.75rem;
+	padding-top: var(--wp--custom--section-space);
+}
+
+.home-range--views .home-range__head {
+	display: contents;
+}
+
+.home-range--views .home-range__title,
+.home-range--views .home-range__copy,
+.home-range--views .home-range__action {
+	grid-column: 1 / -1;
+}
+
+.home-range--views .home-range__action {
+	grid-row: 4;
+	margin-top: var(--wp--preset--spacing--30);
+}
+
 .home-view {
-	margin-block: 0;
+	margin-top: var(--wp--preset--spacing--30);
+}
+
+.home-view a,
+.home-view img {
+	display: block;
 }
 
 .home-view img {
-	display: block;
 	width: 100%;
 	aspect-ratio: 410 / 470;
 	object-fit: cover;
 }
 
-.home-view + .home-view img {
-	aspect-ratio: 427 / 470;
-}
-
 .home-view figcaption {
-	margin-block: 0.8rem 0;
-	font-size: var(--wp--preset--font-size--medium);
+	margin-block: 0.75rem 0;
+	font-size: var(--wp--preset--font-size--small);
 }
 
-@media (min-width: 600px) {
+@media (min-width: 768px) {
+
+	.home-cover img {
+		aspect-ratio: 2 / 1;
+	}
+
+	.home-range--tiles {
+		padding-top: 3.5rem;
+	}
+
+	/* Heading on the left half; copy and action on the right. */
+	.home-range--tiles .home-range__head {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+	}
+
+	.home-range--tiles .home-range__title {
+		grid-row: 1 / span 2;
+	}
+
+	.home-range--tiles .home-range__copy {
+		margin-top: 0;
+	}
+
+	.home-range__action .wp-block-button,
+	.home-range__action .wp-block-button__link {
+		width: auto;
+	}
+
+	.home-range--tiles .product-tiles {
+		margin-top: var(--wp--preset--spacing--50);
+		margin-right: 0;
+	}
+
+	.home-range--tiles .wc-block-product-template {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--wp--preset--spacing--20);
+		padding-right: 0;
+		overflow: visible;
+	}
+
+	.home-range--tiles .wc-block-product {
+		text-align: center;
+	}
+
+	.home-range--tiles .wp-block-post-title {
+		margin-top: 1.25rem;
+	}
+
+	.home-range__more {
+		margin-top: var(--wp--preset--spacing--40);
+		text-align: center;
+	}
+
+	.home-range--views {
+		column-gap: var(--wp--preset--spacing--20);
+	}
+
+	.home-view figcaption {
+		font-size: var(--wp--preset--font-size--medium);
+	}
+}
+
+@media (min-width: 1024px) {
 
 	.home-cover img {
 		aspect-ratio: 1440 / 568;
 	}
 
-	/* Two photos side by side under the text; 768px puts the text beside them. */
-	.home-range--views {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--20);
-	}
-
-	.home-range--views .home-range__head {
-		grid-column: 1 / -1;
-	}
-}
-
-@media (min-width: 768px) {
-
 	.home-range--tiles {
-		gap: var(--wp--preset--spacing--60) var(--wp--custom--gutter);
+		padding-top: var(--wp--preset--spacing--50);
 	}
 
+	/* Heading, copy and action across the tiles' three columns. */
 	.home-range--tiles .home-range__head {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--wp--custom--gutter);
+		align-items: center;
+	}
+
+	.home-range--tiles .home-range__title {
+		grid-row: auto;
 	}
 
 	.home-range--tiles .home-range__action {
 		justify-content: flex-end;
+		margin-top: 0;
 	}
 
+	.home-range--tiles .product-tiles {
+		margin-top: var(--wp--preset--spacing--60);
+	}
+
+	.home-range--tiles .wc-block-product-template {
+		gap: var(--wp--preset--spacing--50) var(--wp--custom--gutter);
+	}
+
+	.home-range__more {
+		margin-top: var(--wp--preset--spacing--60);
+	}
+
+	/* The copy in a column of its own beside the two photographs. */
 	.home-range--views {
-		grid-template-columns: minmax(0, 474fr) minmax(0, 410fr) minmax(0, 427fr);
+		grid-template-columns:
+			minmax(0, 474fr) minmax(0, 410fr)
+			minmax(0, 427fr);
 		gap: 0 1rem;
-		padding-top: var(--wp--preset--spacing--80);
 	}
 
 	.home-range--views .home-range__head {
-		grid-column: auto;
+		display: grid;
 		gap: var(--wp--preset--spacing--30);
 		align-content: center;
 		justify-items: start;
 		padding-bottom: var(--wp--preset--spacing--40);
 	}
 
+	.home-range--views .home-range__title,
+	.home-range--views .home-range__copy,
 	.home-range--views .home-range__action {
-		margin-top: var(--wp--preset--spacing--30);
+		grid-column: auto;
+	}
+
+	.home-range--views .home-range__copy {
+		margin-top: 0;
+	}
+
+	.home-range--views .home-range__action {
+		grid-row: auto;
+	}
+
+	.home-view {
+		margin-top: 0;
+	}
+
+	.home-view figcaption {
+		margin-top: 1.25rem;
+	}
+
+	.home-view + .home-view img {
+		aspect-ratio: 427 / 470;
 	}
 }
 

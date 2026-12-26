@@ -101,8 +101,8 @@ if ( null !== $loop_and_loom_cotton ) {
 <div class="wp-block-group home-range__head"><!-- wp:heading {"className":"home-range__title is-style-tight","fontSize":"display"} -->
 <h2 class="wp-block-heading home-range__title is-style-tight has-display-font-size"><?php echo esc_html( $loop_and_loom_melange['term']->name ); ?></h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph {"className":"home-range__copy","fontSize":"lead"} -->
-<p class="home-range__copy has-lead-font-size"><?php echo esc_html( $loop_and_loom_melange_text['copy'] ); ?><br><strong><?php echo wp_kses_post( $loop_and_loom_melange_text['price'] ); ?></strong></p>
+<!-- wp:paragraph {"className":"home-range__copy","fontSize":"range-copy"} -->
+<p class="home-range__copy has-range-copy-font-size"><?php echo esc_html( $loop_and_loom_melange_text['copy'] ); ?><br><strong><?php echo wp_kses_post( $loop_and_loom_melange_text['price'] ); ?></strong></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons {"className":"home-range__action"} -->
 <div class="wp-block-buttons home-range__action"><!-- wp:button -->
@@ -124,8 +124,8 @@ if ( null !== $loop_and_loom_cotton ) {
 <div class="wp-block-group home-range__head"><!-- wp:heading {"className":"home-range__title"} -->
 <h2 class="wp-block-heading home-range__title"><?php echo esc_html( $loop_and_loom_cotton['term']->name ); ?></h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph {"className":"home-range__copy","fontSize":"lead"} -->
-<p class="home-range__copy has-lead-font-size"><?php echo esc_html( $loop_and_loom_cotton_text['copy'] ); ?><br><strong><?php echo wp_kses_post( $loop_and_loom_cotton_text['price'] ); ?></strong></p>
+<!-- wp:paragraph {"className":"home-range__copy","fontSize":"range-copy"} -->
+<p class="home-range__copy has-range-copy-font-size"><?php echo esc_html( $loop_and_loom_cotton_text['copy'] ); ?><br><strong><?php echo wp_kses_post( $loop_and_loom_cotton_text['price'] ); ?></strong></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons {"className":"home-range__action"} -->
 <div class="wp-block-buttons home-range__action"><!-- wp:button -->
