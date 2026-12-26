@@ -1730,6 +1730,17 @@ nav.site-header__nav {
 	font-size: var(--wp--preset--font-size--buy-text);
 }
 
+/*
+ * WooCommerce marks a focused stepper part with a 1px inset shadow; draw the
+ * theme's ink ring inside the cell instead, so it shows within the border.
+ */
+.product-cart .quantity :focus-visible,
+.product-cart .quantity input.qty:focus-visible {
+	outline: 2px solid var(--wp--preset--color--contrast);
+	outline-offset: -0.25rem;
+	box-shadow: none;
+}
+
 /* With one left WooCommerce hides the field; leave no empty box. */
 .product-cart .quantity:not(:has(input[type="number"])) {
 	display: none;

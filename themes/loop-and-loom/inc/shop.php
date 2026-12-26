@@ -175,3 +175,25 @@ add_filter(
 		return $content;
 	}
 );
+
+/**
+ * Name a product's basket button by its visible words. WooCommerce's hidden description says "Add to cart" while the
+ * shop's button text says "Add to bag" (yarn-shop-catalogue), and a spoken name must hold the words on the button
+ * (WCAG 2.5.3); so the description starts with the button's own text whenever it does not already.
+ *
+ * @param string     $description WooCommerce's description of the button.
+ * @param WC_Product $product     Product.
+ * @return string Plain text.
+ */
+function loop_and_loom_button_description( $description, $product ) {
+	if ( ! $product instanceof WC_Product ) {
+		return $description;
+	}
+	$text = wp_strip_all_tags( $product->add_to_cart_text() );
+	if ( '' === $text || false !== mb_stripos( (string) $description, $text ) ) {
+		return $description;
+	}
+	/* translators: 1: the button's words, 2: product name. */
+	return sprintf( __( '%1$s: “%2$s”', 'loop-and-loom' ), $text, wp_strip_all_tags( $product->get_name() ) );
+}
+add_filter( 'woocommerce_product_add_to_cart_description', 'loop_and_loom_button_description', 10, 2 );
