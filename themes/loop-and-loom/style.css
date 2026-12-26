@@ -454,7 +454,11 @@ html {
 	border-bottom: var(--wp--custom--line);
 }
 
-/* Front page sections (its own design follows in the Home task). */
+/*
+ * Front page: the cover photograph, then one block per featured range with
+ * its heading, copy and action, and either product tiles or two photographs.
+ * At desktop width the range head shares the tiles' three columns.
+ */
 .home-main {
 	margin-top: 0;
 	padding-top: 0;
@@ -464,208 +468,144 @@ html {
 	margin-block: 0;
 }
 
-.home-hero {
-	padding-block: var(--wp--preset--spacing--50);
-}
-
-.home-hero h1 {
-	max-width: 12ch;
-	margin: 0 0 var(--wp--preset--spacing--20);
-}
-
-.home-hero p {
-	max-width: 36ch;
-	margin: 0 0 var(--wp--preset--spacing--40);
-	font-size: var(--wp--preset--font-size--control);
-}
-
-.home-hero .wp-block-buttons {
-	gap: var(--wp--preset--spacing--20);
-	align-items: center;
-}
-
-.home-hero .home-link-button .wp-block-button__link {
-	display: inline-block;
-	min-height: 1.5rem;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	color: inherit;
-	text-decoration: underline;
-	text-underline-offset: 0.25em;
-}
-
-.home-hero__frame {
-	max-width: 32.5rem;
-	margin-inline: auto;
-}
-
-.home-hero__photo {
-	margin: 0;
-}
-
-.home-hero__photo img {
+.home-cover img {
 	display: block;
 	width: 100%;
 	aspect-ratio: 4 / 3;
 	object-fit: cover;
 }
 
-.home-band {
-	padding-block: var(--wp--preset--spacing--40);
+.home-range {
+	display: grid;
+	gap: var(--wp--preset--spacing--40);
+	padding-top: var(--wp--preset--spacing--50);
 }
 
-.home-band__inner {
+.home-range > * {
+	margin-block: 0;
+}
+
+.home-range__head {
 	display: grid;
-	grid-template-columns: 1fr;
 	gap: var(--wp--preset--spacing--20);
 	align-items: center;
 }
 
-.home-band h2,
-.home-band p {
-	margin: 0;
-}
-
-.home-band p {
-	max-width: 42ch;
-}
-
-.home-band--how {
-	margin-top: var(--wp--preset--spacing--50);
-	padding-block: var(--wp--preset--spacing--50);
-}
-
-.home-section {
+.home-range__head > * {
 	margin-block: 0;
-	padding-top: var(--wp--preset--spacing--50);
 }
 
-.home-section__title {
-	margin: 0;
-	font-size: var(--wp--preset--font-size--xx-large);
+.home-range--tiles .home-range__title {
+	letter-spacing: -0.04em;
 }
 
-.home-section__head,
-.home-browse .home-section__title {
-	padding-bottom: 0.75rem;
-	border-bottom: var(--wp--custom--line);
+.home-range__copy {
+	line-height: 1.42;
 }
 
-.home-section__head {
-	margin-bottom: var(--wp--preset--spacing--30);
-}
-
-.home-section__link {
-	margin: 0;
+.home-range__copy strong {
 	font-weight: 600;
 }
 
-.home-range-list ul {
-	margin: 0;
-	padding: 0;
-	list-style: none;
+.home-tiles .wc-block-product-template {
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
 }
 
-.home-range-list li {
-	margin: 0;
+.home-tiles .wc-block-product {
+	text-align: center;
 }
 
-.home-range-list ul ul {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
-	margin-top: 0;
-	padding-left: 0;
+.home-tiles .wc-block-components-product-image {
+	margin-bottom: 0;
 }
 
-.home-range-list a {
-	font-weight: 600;
-}
-
-.home-range-list .wc-block-product-categories-list-item-count {
-	margin-left: 0.35rem;
-	white-space: nowrap;
-}
-
-.home-browse .home-range-list > ul > li > a,
-.home-browse .home-range-list > ul > li > .wc-block-product-categories-list-item-count {
-	display: none;
-}
-
-.home-browse__row {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
-	align-items: center;
-	padding: var(--wp--preset--spacing--30) 0;
-	border-bottom: var(--wp--custom--line);
-}
-
-.home-browse__row h3,
-.home-browse__row p {
-	margin: 0;
-}
-
-.home-browse__row p {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
-}
-
-.home-finds .wc-block-product-template {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--wp--preset--spacing--30);
-}
-
-.home-finds .wc-block-components-product-image img {
+.home-tiles .wc-block-components-product-image img {
 	width: 100%;
 	aspect-ratio: 1;
-	object-fit: contain;
+	padding: 15%;
+	box-sizing: border-box;
 }
 
-.home-tiles {
-	gap: var(--wp--preset--spacing--30);
-	margin-top: var(--wp--preset--spacing--30);
+.home-tiles .wp-block-woocommerce-product-price {
+	font-weight: 500;
 }
 
-.home-tile {
-	padding: var(--wp--preset--spacing--40);
-	background: var(--wp--preset--color--surface);
+.home-range__more {
+	font-weight: 600;
+	text-align: center;
 }
 
-.home-tile h3 {
-	margin: 0 0 0.75rem;
+.home-range__more a {
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.3em;
 }
 
-.home-tile p {
-	max-width: 30ch;
-	margin: 0 0 var(--wp--preset--spacing--20);
+.home-view {
+	margin-block: 0;
 }
 
-.home-how {
-	gap: var(--wp--preset--spacing--40);
-	margin-top: var(--wp--preset--spacing--30);
+.home-view img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 410 / 470;
+	object-fit: cover;
 }
 
-.home-how h3,
-.home-how p {
-	margin: 0 0 0.4rem;
+.home-view + .home-view img {
+	aspect-ratio: 427 / 470;
+}
+
+.home-view figcaption {
+	margin-block: 0.8rem 0;
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+@media (min-width: 600px) {
+
+	.home-cover img {
+		aspect-ratio: 1440 / 568;
+	}
+
+	.home-tiles .wc-block-product-template {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 }
 
 @media (min-width: 782px) {
 
-	.home-band__inner {
-		grid-template-columns: 1fr 1fr auto;
-		gap: var(--wp--preset--spacing--40);
+	.home-range--tiles {
+		gap: var(--wp--preset--spacing--60) var(--wp--custom--gutter);
 	}
 
-	.home-browse__row {
-		grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr);
+	.home-range--tiles .home-range__head {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--wp--custom--gutter);
 	}
 
-	.home-finds .wc-block-product-template {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+	.home-range--tiles .home-range__action {
+		justify-content: flex-end;
+	}
+
+	.home-tiles .wc-block-product-template {
+		gap: var(--wp--preset--spacing--40) var(--wp--custom--gutter);
+	}
+
+	.home-range--views {
+		grid-template-columns: minmax(0, 474fr) minmax(0, 410fr) minmax(0, 427fr);
+		gap: 0 1rem;
+		padding-top: var(--wp--preset--spacing--80);
+	}
+
+	.home-range--views .home-range__head {
+		gap: var(--wp--preset--spacing--30);
+		align-content: center;
+		justify-items: start;
+		padding-bottom: var(--wp--preset--spacing--40);
+	}
+
+	.home-range--views .home-range__action {
+		margin-top: var(--wp--preset--spacing--30);
 	}
 }
 

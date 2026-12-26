@@ -1,6 +1,6 @@
 <?php
 /**
- * Theme setup, styles and the live shop links in the navigation.
+ * Theme setup, styles and the live shop links in the navigation; the front page data is in inc/home.php.
  *
  * @package Loop_And_Loom
  */
@@ -8,6 +8,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once get_theme_file_path( 'inc/home.php' );
 
 add_action(
 	'wp_enqueue_scripts',

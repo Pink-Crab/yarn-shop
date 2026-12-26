@@ -107,6 +107,11 @@
           "size": "1.4375rem"
         },
         {
+          "slug": "lead",
+          "name": "Range copy",
+          "size": "clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)"
+        },
+        {
           "slug": "x-large",
           "name": "Footer heading",
           "size": "2rem"
@@ -160,6 +165,7 @@
     "custom": {
       "header-height": "5.875rem",
       "control-height": "2.75rem",
+      "gutter": "1.625rem",
       "line": "1px solid var(--wp--preset--color--border)",
       "focus": "3px solid var(--wp--preset--color--contrast)",
       "layer": {
