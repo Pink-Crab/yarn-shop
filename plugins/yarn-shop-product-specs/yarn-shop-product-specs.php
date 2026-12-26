@@ -116,51 +116,76 @@ function yarn_shop_specs_row( string $label, string $value ): string {
 }
 
 /**
+ * The product's specification facts, in shopper order, keyed by what each fact is: yarn-line, shade, owner-code,
+ * sale-unit, fibre, needle, hook, weight, length and local-ref. Facts that are not known are left out, except the
+ * yarn line and sale unit, which shoppers always see ("Unknown" when not known).
+ *
+ * @param WC_Product|false|null $product Product to inspect.
+ * @return array<string, array{label: string, value: string}> Empty when the product carries no yarn facts.
+ */
+function yarn_shop_specs_rows( $product ): array {
+	if ( ! ( $product instanceof WC_Product ) || ! (bool) $product->get_meta( '_yarn_shop_balls_per_sale_unit' ) ) {
+		return array();
+	}
+	$rows       = array();
+	$attributes = array(
+		'yarn-line'  => array( 'pa_yarn-line', __( 'Yarn line', 'yarn-shop-product-specs' ) ),
+		'shade'      => array( 'pa_shade-code', __( 'Supplier shade', 'yarn-shop-product-specs' ) ),
+		'owner-code' => array( 'pa_owner-stock-code', __( 'Owner stock code', 'yarn-shop-product-specs' ) ),
+		'sale-unit'  => array( 'pa_sale-unit', __( 'Sale unit', 'yarn-shop-product-specs' ) ),
+		'fibre'      => array( 'pa_fibre-material', __( 'Fibre', 'yarn-shop-product-specs' ) ),
+		'needle'     => array( 'pa_needle-size', __( 'Needle size', 'yarn-shop-product-specs' ) ),
+		'hook'       => array( 'pa_hook-size', __( 'Hook size', 'yarn-shop-product-specs' ) ),
+	);
+	$required   = array( 'yarn-line', 'sale-unit' );
+	foreach ( $attributes as $key => list( $taxonomy, $label ) ) {
+		$value = yarn_shop_specs_attribute( $product, $taxonomy );
+		if ( '' === $value && in_array( $key, $required, true ) ) {
+			$value = __( 'Unknown', 'yarn-shop-product-specs' );
+		}
+		if ( '' !== $value ) {
+			$rows[ $key ] = array(
+				'label' => $label,
+				'value' => $value,
+			);
+		}
+	}
+	$weight = $product->get_meta( '_yarn_shop_grams_per_ball' );
+	if ( '' !== $weight ) {
+		$value          = (bool) $product->get_meta( '_yarn_shop_grams_approx' ) ? __( 'Approximately ', 'yarn-shop-product-specs' ) : '';
+		$rows['weight'] = array(
+			'label' => __( 'Weight per ball', 'yarn-shop-product-specs' ),
+			'value' => $value . number_format_i18n( (int) $weight ) . ' g',
+		);
+	}
+	$length = $product->get_meta( '_yarn_shop_metres_per_ball' );
+	if ( '' !== $length ) {
+		$value          = (bool) $product->get_meta( '_yarn_shop_metres_approx' ) ? __( 'Approximately ', 'yarn-shop-product-specs' ) : '';
+		$rows['length'] = array(
+			'label' => __( 'Length per ball', 'yarn-shop-product-specs' ),
+			'value' => $value . number_format_i18n( (int) $length ) . ' m',
+		);
+	}
+	$ref = (string) $product->get_meta( '_yarn_shop_local_stock_ref' );
+	if ( '' !== $ref && yarn_shop_specs_attribute( $product, 'pa_owner-stock-code' ) !== $ref ) {
+		$rows['local-ref'] = array(
+			'label' => __( 'Local stock reference', 'yarn-shop-product-specs' ),
+			'value' => $ref,
+		);
+	}
+	return $rows;
+}
+
+/**
  * Build the product specification list entirely from registered product data.
  *
  * @param WC_Product|false|null $product Product to inspect.
  * @return string
  */
 function yarn_shop_specs_markup( $product ): string {
-	if ( ! ( $product instanceof WC_Product ) || ! (bool) $product->get_meta( '_yarn_shop_balls_per_sale_unit' ) ) {
+	$rows = yarn_shop_specs_rows( $product );
+	if ( array() === $rows || ! $product instanceof WC_Product ) {
 		return '';
-	}
-	$rows       = array();
-	$attributes = array(
-		'pa_yarn-line'        => __( 'Yarn line', 'yarn-shop-product-specs' ),
-		'pa_shade-code'       => __( 'Supplier shade', 'yarn-shop-product-specs' ),
-		'pa_owner-stock-code' => __( 'Owner stock code', 'yarn-shop-product-specs' ),
-		'pa_sale-unit'        => __( 'Sale unit', 'yarn-shop-product-specs' ),
-		'pa_fibre-material'   => __( 'Material', 'yarn-shop-product-specs' ),
-		'pa_needle-size'      => __( 'Needle size', 'yarn-shop-product-specs' ),
-		'pa_hook-size'        => __( 'Hook size', 'yarn-shop-product-specs' ),
-	);
-	// Shoppers always see a yarn line and sale unit; other facts are left out when not known.
-	$required = array( 'pa_yarn-line', 'pa_sale-unit' );
-	foreach ( $attributes as $taxonomy => $label ) {
-		$value = yarn_shop_specs_attribute( $product, $taxonomy );
-		if ( '' === $value && in_array( $taxonomy, $required, true ) ) {
-			$value = __( 'Unknown', 'yarn-shop-product-specs' );
-		}
-		if ( '' !== $value ) {
-			$rows[] = yarn_shop_specs_row( $label, $value );
-		}
-	}
-	$weight = $product->get_meta( '_yarn_shop_grams_per_ball' );
-	if ( '' !== $weight ) {
-		$value  = (bool) $product->get_meta( '_yarn_shop_grams_approx' ) ? __( 'Approximately ', 'yarn-shop-product-specs' ) : '';
-		$value .= number_format_i18n( (int) $weight ) . ' g';
-		$rows[] = yarn_shop_specs_row( __( 'Weight per ball', 'yarn-shop-product-specs' ), $value );
-	}
-	$length = $product->get_meta( '_yarn_shop_metres_per_ball' );
-	if ( '' !== $length ) {
-		$value  = (bool) $product->get_meta( '_yarn_shop_metres_approx' ) ? __( 'Approximately ', 'yarn-shop-product-specs' ) : '';
-		$value .= number_format_i18n( (int) $length ) . ' m';
-		$rows[] = yarn_shop_specs_row( __( 'Length per ball', 'yarn-shop-product-specs' ), $value );
-	}
-	$ref = (string) $product->get_meta( '_yarn_shop_local_stock_ref' );
-	if ( '' !== $ref && yarn_shop_specs_attribute( $product, 'pa_owner-stock-code' ) !== $ref ) {
-		$rows[] = yarn_shop_specs_row( __( 'Local stock reference', 'yarn-shop-product-specs' ), $ref );
 	}
 	$tag_links = array();
 	$tags      = get_the_terms( $product->get_id(), 'product_tag' );
@@ -173,18 +198,23 @@ function yarn_shop_specs_markup( $product ): string {
 		}
 	}
 	$tag_nav = count( $tag_links ) > 0 ? '<nav class="yarn-shop-tag-links" aria-label="' . esc_attr__( 'Product tags', 'yarn-shop-product-specs' ) . '"><strong>' . esc_html__( 'Tags:', 'yarn-shop-product-specs' ) . '</strong> ' . implode( ', ', $tag_links ) . '</nav>' : '';
-	return '<section class="yarn-shop-specs" aria-label="' . esc_attr__( 'Yarn specifications', 'yarn-shop-product-specs' ) . '"><h2>' . esc_html__( 'Yarn specifications', 'yarn-shop-product-specs' ) . '</h2><dl>' . implode( '', $rows ) . '</dl>' . $tag_nav . '</section>';
+	$markup  = '';
+	foreach ( $rows as $row ) {
+		$markup .= yarn_shop_specs_row( $row['label'], $row['value'] );
+	}
+	return '<section class="yarn-shop-specs" aria-label="' . esc_attr__( 'Yarn specifications', 'yarn-shop-product-specs' ) . '"><h2>' . esc_html__( 'Yarn specifications', 'yarn-shop-product-specs' ) . '</h2><dl>' . $markup . '</dl>' . $tag_nav . '</section>';
 }
 
 /**
- * Show specifications before the purchase form in the block theme.
+ * Show specifications before the purchase form in the block theme, unless the theme places them itself (it declares
+ * add_theme_support( 'yarn-shop-product-specs' ) and reads yarn_shop_specs_rows()).
  *
  * @param string               $content Rendered block content.
  * @param array<string, mixed> $block Block data.
  * @return string
  */
 function yarn_shop_specs_render_block( string $content, array $block ): string {
-	if ( function_exists( 'is_product' ) && is_product() && isset( $block['blockName'] ) && 'woocommerce/add-to-cart-form' === $block['blockName'] && function_exists( 'wc_get_product' ) ) {
+	if ( ! current_theme_supports( 'yarn-shop-product-specs' ) && function_exists( 'is_product' ) && is_product() && isset( $block['blockName'] ) && 'woocommerce/add-to-cart-form' === $block['blockName'] && function_exists( 'wc_get_product' ) ) {
 		return yarn_shop_specs_markup( wc_get_product( get_queried_object_id() ) ) . $content;
 	}
 	return $content;

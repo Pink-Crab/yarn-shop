@@ -18,6 +18,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * The SKUs of the stocked Melange shades and Northern Lights shade 9 the offer covers.
+ *
+ * @return string[]
+ */
+function yarn_shop_melange_eligible_skus(): array {
+	return array(
+		'KNITCO-MELANGE-5',
+		'KNITCO-MELANGE-8',
+		'KNITCO-MELANGE-9',
+		'KNITCO-MELANGE-10',
+		'KNITCO-MELANGE-11',
+		'KNITCO-NORTHERN-LIGHTS-9',
+	);
+}
+
+/**
  * Apply the mix-and-match offer to the stocked Melange shades and Northern Lights shade 9.
  * WooCommerce displays the discount as a separate cart line, leaving the
  * individual product price at £4 and any remainder at its normal price.
@@ -29,14 +45,7 @@ function yarn_shop_melange_apply_offer( $cart ): void {
 		return;
 	}
 
-	$eligible_skus  = array(
-		'KNITCO-MELANGE-5',
-		'KNITCO-MELANGE-8',
-		'KNITCO-MELANGE-9',
-		'KNITCO-MELANGE-10',
-		'KNITCO-MELANGE-11',
-		'KNITCO-NORTHERN-LIGHTS-9',
-	);
+	$eligible_skus  = yarn_shop_melange_eligible_skus();
 	$eligible_count = 0;
 
 	foreach ( $cart->get_cart() as $item ) {
@@ -54,3 +63,18 @@ function yarn_shop_melange_apply_offer( $cart ): void {
 	}
 }
 add_action( 'woocommerce_cart_calculate_fees', 'yarn_shop_melange_apply_offer' );
+
+/**
+ * Tell shoppers about the offer on the page of each product it covers.
+ *
+ * @param string[]   $notes   Offer notes for the product so far.
+ * @param WC_Product $product Product shown.
+ * @return string[]
+ */
+function yarn_shop_melange_offer_note( array $notes, $product ): array {
+	if ( $product instanceof WC_Product && in_array( $product->get_sku(), yarn_shop_melange_eligible_skus(), true ) ) {
+		$notes[] = __( 'Mix any four eligible Knitco Melange or Northern Lights balls for £15.', 'yarn-shop-melange-offer' );
+	}
+	return $notes;
+}
+add_filter( 'yarn_shop_offer_notes', 'yarn_shop_melange_offer_note', 10, 2 );

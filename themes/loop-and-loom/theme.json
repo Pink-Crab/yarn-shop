@@ -117,6 +117,11 @@
           "size": "2rem"
         },
         {
+          "slug": "headline",
+          "name": "Product name",
+          "size": "clamp(2rem, 1.5rem + 1.8vw, 3.125rem)"
+        },
+        {
           "slug": "xx-large",
           "name": "Section head",
           "size": "clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem)"
@@ -318,6 +323,11 @@
               }
             }
           }
+        }
+      },
+      "woocommerce/add-to-cart-form": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--control)"
         }
       },
       "woocommerce/product-price": {

@@ -61,3 +61,16 @@ The header (94 px at desktop width) and footer menus are core Navigation blocks 
 ## Shop archives (PIN-1734)
 
 The all-yarn page (`/shop/`), the yarn range archives and product search share `patterns/shop-archive.php`, built to the Penpot Shop board: the heading (the range name, the search words, or "All yarn") with the live product count, the Filters and Sort by controls, the range row (All ranges and each stocked child category of Yarn), twelve product tiles, then "Show more yarn" to the next page with "12 of 53 products". `inc/shop.php` reads these from the main query at render time and sets twelve products a page (`loop_shop_per_page`). The controls are the `yarn-shop/catalogue-filters` block: two `<details>` disclosures over one GET form, so filters and sort work without scripts and keep each other's choices. The sort options follow WooCommerce's list and its `woocommerce_catalog_orderby` filter. Search is the header search; the page's own search box (`yarn-shop/catalogue-search`) is no longer placed. Ranges on the board that have no category (Lushy Plushy, Knitco DK, Good Old Fashioned DK) appear in the row only when a category holds them.
+
+## Product page (PIN-1735)
+
+The single product template places `patterns/product-page.php`, built to the Penpot Product board. Everything on it is read from WooCommerce at render time (`inc/product.php`):
+
+- The path is WooCommerce's Breadcrumbs block, reworded for product pages: All yarn, the product's range, then its shade ("Colour 10", taken from the name when it holds the shade code).
+- The large photograph is the product's tile cut-out when one is chosen (attachment meta `_loop_and_loom_view` = `tile`), otherwise its main photograph. The close-ups below it are the product's WooCommerce gallery images; product 32's two are crops of its own photograph (attachment 47).
+- The price is WooCommerce's price block. What the price buys ("per ball", "per pack") comes from the `pa_sale-unit` attribute through `yarn_shop_catalogue_price_unit()`.
+- Offer notes come from the offer plugins through the `yarn_shop_offer_notes` filter (`apply_filters( 'yarn_shop_offer_notes', array(), $product )`). The Melange and Lushy Plushy offer plugins each add their own note for the products they cover.
+- The Colour row lists the other buyable products of the same `pa_yarn-line` that carry a `pa_shade-code` (`yarn_shop_catalogue_shade_family()`). It shows only when the line has two or more such shades.
+- Stock, quantity and Add to bag are WooCommerce's Add to Cart form block with the stepper. A sold product shows "Sold" and no form (catalogue plugin).
+- Yarn details are `yarn_shop_specs_rows()` from the product specifications plugin, less what the page already says (the yarn line when the name holds it, the shade when the Colour row shows it, the sale unit when the price says it). The theme declares `add_theme_support( 'yarn-shop-product-specs' )`, so the plugin no longer adds its own list above the form.
+- Related yarns are WooCommerce's related Product Collection (three, in stock) in the shared product tile look.

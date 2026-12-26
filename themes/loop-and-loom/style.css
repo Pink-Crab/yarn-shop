@@ -172,7 +172,8 @@ html {
 .shop-ranges a:hover,
 .shop-ranges a:focus-visible,
 .shop-ranges a[aria-current="page"],
-.shop-more__links a {
+.shop-more__links a,
+.product-related__all a {
 	text-decoration: underline;
 	text-decoration-thickness: 2px;
 	text-underline-offset: 0.3em;
@@ -937,23 +938,163 @@ html {
 	}
 }
 
-/* Product page (its own design follows in the Product task). */
-.product-main {
-	padding-top: var(--wp--preset--spacing--40);
+/*
+ * Product page, as on the Product board: the path, the photograph on a stone
+ * square with the close-ups below, beside the name, price, offers, shade row,
+ * stock, quantity and Add to bag, description and yarn details; then three
+ * related yarns as product tiles.
+ */
+.product-main > *,
+.product-layout > *,
+.product-buy > *,
+.product-related > * {
+	margin-block: 0;
+}
+
+.product-path {
+	padding-block: 1.75rem 2rem;
+	border-top: var(--wp--custom--line);
+}
+
+.product-path a {
+	text-decoration: none;
+}
+
+.product-path a:hover,
+.product-path a:focus-visible {
+	text-decoration: underline;
+}
+
+.product-path__divider {
+	margin-inline: var(--wp--preset--spacing--20);
 }
 
 .product-layout {
-	gap: var(--wp--preset--spacing--30);
+	display: grid;
+	gap: var(--wp--preset--spacing--40);
+}
+
+.product-photos__main {
+	display: grid;
+	aspect-ratio: 1;
+	margin: 0;
+	background: var(--wp--preset--color--surface);
+}
+
+.product-photos__main img {
+	width: 100%;
+	height: 100%;
+	padding: 10%;
+	box-sizing: border-box;
+	object-fit: contain;
+}
+
+.product-photos__close {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--20);
+	margin-top: var(--wp--preset--spacing--20);
+}
+
+.product-photos__close > * {
+	margin: 0;
+}
+
+.product-photos__close img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 337 / 186;
+	object-fit: cover;
+}
+
+.product-buy .wp-block-post-title {
+	line-height: 1.2;
+	letter-spacing: -0.04em;
+}
+
+.product-price-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var(--wp--preset--spacing--20);
+	margin-top: var(--wp--preset--spacing--30);
+}
+
+.product-price-line > * {
+	margin: 0;
+}
+
+.product-offer {
+	max-width: 32rem;
+	margin-top: 0.75rem;
+}
+
+.product-shades {
+	margin-top: var(--wp--preset--spacing--40);
+}
+
+.product-shades__label {
+	margin: 0 0 var(--wp--preset--spacing--20);
+	font-weight: 600;
+}
+
+.product-shades__list {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--10);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.product-shades__link {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--wp--preset--spacing--10);
+	text-decoration: none;
+}
+
+.product-shades__swatch {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	aspect-ratio: 1;
+	border: 2px solid transparent;
+	background: var(--wp--preset--color--surface);
+	box-sizing: border-box;
+}
+
+.product-shades__swatch img {
+	width: 75%;
+	height: 75%;
+	object-fit: contain;
+}
+
+.product-shades__link[aria-current="page"] .product-shades__swatch {
+	border-color: var(--wp--preset--color--contrast);
+}
+
+.product-shades__link[aria-current="page"] .product-shades__code {
+	font-weight: 700;
+}
+
+.product-shades__link:hover .product-shades__code,
+.product-shades__link:focus-visible .product-shades__code {
+	text-decoration: underline;
+}
+
+.product-buy .yarn-shop-oneoff,
+.product-buy .yarn-shop-sold {
+	margin-top: var(--wp--preset--spacing--40);
 }
 
 .yarn-shop-oneoff {
-	margin: var(--wp--preset--spacing--20) 0;
 	padding-top: var(--wp--preset--spacing--20);
 	border-top: var(--wp--custom--line);
 }
 
 .yarn-shop-sold {
-	margin: var(--wp--preset--spacing--20) 0;
 	padding: var(--wp--preset--spacing--20) 0;
 	border-block: var(--wp--custom--line);
 }
@@ -962,75 +1103,155 @@ html {
 	margin: 0 0 0.4rem;
 }
 
-.yarn-shop-specs {
-	margin: 1.25rem 0;
+/* WooCommerce's stock line, quantity stepper and Add to bag button. */
+.product-cart {
+	margin-top: var(--wp--preset--spacing--40);
 }
 
-.yarn-shop-specs h2 {
-	margin: 0 0 0.5rem;
+.product-cart .stock {
+	margin: 0 0 var(--wp--preset--spacing--20);
+}
+
+/*
+ * WooCommerce pads the form and spaces its stepper; the button keeps the
+ * space instead.
+ */
+.product-cart form.cart {
+	display: flex;
+	padding: 0;
+}
+
+/*
+ * !important: WooCommerce's stepper rules (white box, margin) use long
+ * selectors.
+ */
+.product-cart .quantity {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: stretch;
+	margin: 0 !important;
+	border: 1.5px solid var(--wp--preset--color--contrast);
+	border-radius: 0;
+	background: transparent !important;
+}
+
+/* With one left WooCommerce hides the field; leave no empty box. */
+.product-cart .quantity:not(:has(input[type="number"])) {
+	display: none;
+}
+
+.product-cart .quantity:not(:has(input[type="number"])) + .single_add_to_cart_button {
+	margin-left: 0;
+}
+
+.product-cart .quantity .wc-block-components-quantity-selector__button {
+	width: 3.25rem;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: var(--wp--preset--font-size--large);
+	cursor: pointer;
+}
+
+.product-cart .quantity .qty {
+	width: 3.25rem;
+	min-height: 4.125rem;
+	padding: 0 !important; /* As above, for WooCommerce's stepper field. */
+	border: 0;
+	background: transparent;
+	font-size: inherit !important;
+	font-weight: 600;
+	text-align: center;
+	appearance: textfield;
+}
+
+.product-cart .single_add_to_cart_button {
+	flex: 1 1 auto;
+	margin-left: var(--wp--preset--spacing--20);
+	min-height: 4.125rem;
 	font-size: var(--wp--preset--font-size--large);
 }
 
-.yarn-shop-specs dl {
-	margin: 0;
+.product-description {
+	margin-top: var(--wp--preset--spacing--40);
+	font-size: var(--wp--preset--font-size--control);
 }
 
-.yarn-shop-spec-row {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: 0.15rem;
-	padding: 0.45rem 0;
-	border-top: var(--wp--custom--line);
+.product-description > * {
+	margin-block: 0 0.75rem;
 }
 
-.yarn-shop-spec-row:last-child {
-	border-bottom: var(--wp--custom--line);
-}
-
-.yarn-shop-spec-row dt {
-	font-weight: 500;
-}
-
-.yarn-shop-spec-row dd {
-	margin: 0;
-	font-weight: 600;
-}
-
-.product-details,
-.product-more {
+.product-details__title {
 	margin-top: var(--wp--preset--spacing--50);
+	letter-spacing: -0.03em;
 }
 
-.product-details .section-rule {
-	margin-bottom: 1.25rem;
+.product-details {
+	margin: var(--wp--preset--spacing--20) 0 0;
 }
 
-.product-details .wp-block-post-content {
-	max-width: 46rem;
+.product-details table {
+	width: 100%;
+	border-top: var(--wp--custom--line);
+	border-collapse: collapse;
+	font-size: var(--wp--preset--font-size--control);
 }
 
-.product-main .wp-block-woocommerce-product-collection .wc-block-product-template {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--wp--preset--spacing--30);
+.product-details th,
+.product-details td {
+	padding: 0.75rem 0;
+	border: 0;
+	border-bottom: var(--wp--custom--line);
+	vertical-align: top;
 }
 
-.product-more__link {
+.product-details th {
+	font-weight: 600;
+	text-align: left;
+}
+
+.product-details td {
+	padding-left: var(--wp--preset--spacing--30);
 	text-align: right;
+}
+
+.product-related {
+	padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--30);
+}
+
+.product-related__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+
+.product-related__head > * {
+	margin: 0;
+}
+
+.product-related__head h2 {
+	letter-spacing: -0.04em;
+}
+
+.product-related__all {
+	font-weight: 600;
 }
 
 @media (min-width: 782px) {
 
 	.product-layout {
-		gap: var(--wp--preset--spacing--50);
+		grid-template-columns: minmax(0, 690fr) minmax(0, 556fr);
+		align-items: start;
+		column-gap: var(--wp--preset--spacing--60);
 	}
 
-	.yarn-shop-spec-row {
-		grid-template-columns: minmax(7rem, 1fr) minmax(0, 2fr);
-		gap: 0.75rem;
-	}
-
-	.product-main .wp-block-woocommerce-product-collection .wc-block-product-template {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+	.product-shades__list {
+		grid-template-columns: repeat(5, 6rem);
+		column-gap: 1.2rem;
 	}
 }
 

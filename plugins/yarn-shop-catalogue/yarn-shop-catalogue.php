@@ -439,6 +439,79 @@ function yarn_shop_catalogue_render_availability(): string {
 	return '';
 }
 
+/**
+ * What the price buys, worded to follow it: "per ball" for a sale unit of one ball, "per pack" for "5 balls per pack".
+ *
+ * @param WC_Product $product Product.
+ * @return array{text: string, whole: bool} Text is empty when the sale unit cannot follow a price; whole is true when
+ *         the text says all the sale unit says, so the sale unit need not be shown again.
+ */
+function yarn_shop_catalogue_price_unit( WC_Product $product ): array {
+	$unit = trim( (string) $product->get_attribute( 'pa_sale-unit' ) );
+	if ( 1 === preg_match( '/^1\s+([^×\d].*)$/u', $unit, $match ) && 0 === preg_match( '/\bper\b/u', $match[1] ) ) {
+		return array(
+			/* translators: %s: what one sale unit is called, such as "ball" or "pack". */
+			'text'  => sprintf( __( 'per %s', 'yarn-shop-catalogue' ), $match[1] ),
+			'whole' => true,
+		);
+	}
+	if ( 1 === preg_match( '/\bper\s+(\S.*)$/u', $unit, $match ) ) {
+		return array(
+			/* translators: %s: what one sale unit is called, such as "ball" or "pack". */
+			'text'  => sprintf( __( 'per %s', 'yarn-shop-catalogue' ), $match[1] ),
+			'whole' => false,
+		);
+	}
+	return array(
+		'text'  => '',
+		'whole' => false,
+	);
+}
+
+/**
+ * A product's supplier shade as shoppers read it: two digits for a single-digit number ("05"), otherwise as recorded.
+ *
+ * @param WC_Product $product Product.
+ * @return string Empty when the product has no shade code.
+ */
+function yarn_shop_catalogue_shade( WC_Product $product ): string {
+	$shade = trim( (string) $product->get_attribute( 'pa_shade-code' ) );
+	return 1 === preg_match( '/^\d$/', $shade ) ? '0' . $shade : $shade;
+}
+
+/**
+ * The shades of a product's yarn line that can be bought now, with the product itself: products in the same
+ * pa_yarn-line term that carry a shade code, in shade order.
+ *
+ * @param WC_Product $product Product.
+ * @return WC_Product[] Empty when the product has no yarn line or shade code.
+ */
+function yarn_shop_catalogue_shade_family( WC_Product $product ): array {
+	$lines = wc_get_product_terms( $product->get_id(), 'pa_yarn-line', array( 'fields' => 'ids' ) );
+	if ( array() === $lines || '' === yarn_shop_catalogue_shade( $product ) ) {
+		return array();
+	}
+	$family = wc_get_products(
+		array(
+			'status'    => 'publish',
+			'limit'     => 50,
+			'tax_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- One attribute term, at most 50 products.
+				array(
+					'taxonomy' => 'pa_yarn-line',
+					'field'    => 'term_id',
+					'terms'    => $lines,
+				),
+			),
+		)
+	);
+	$family = array_filter(
+		is_array( $family ) ? $family : array(),
+		static fn ( $shade ) => $shade instanceof WC_Product && '' !== yarn_shop_catalogue_shade( $shade ) && ( $shade->get_id() === $product->get_id() || $shade->is_in_stock() )
+	);
+	usort( $family, static fn ( WC_Product $a, WC_Product $b ) => strnatcasecmp( yarn_shop_catalogue_shade( $a ), yarn_shop_catalogue_shade( $b ) ) );
+	return $family;
+}
+
 add_action(
 	'init',
 	function () {
@@ -479,7 +552,7 @@ add_filter( 'render_block', 'yarn_shop_catalogue_sold_blocks', 5, 3 );
  * @return string
  */
 function yarn_shop_catalogue_button_text(): string {
-	return __( 'Add to basket', 'yarn-shop-catalogue' );
+	return __( 'Add to bag', 'yarn-shop-catalogue' );
 }
 add_filter( 'woocommerce_product_single_add_to_cart_text', 'yarn_shop_catalogue_button_text' );
 add_filter( 'woocommerce_product_add_to_cart_text', 'yarn_shop_catalogue_button_text' );

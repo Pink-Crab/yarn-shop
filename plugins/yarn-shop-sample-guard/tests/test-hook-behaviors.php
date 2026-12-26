@@ -158,12 +158,36 @@ $spec_block                             = array(
 );
 remove_all_filters( 'render_block' );
 add_filter( 'render_block', 'yarn_shop_specs_render_block', 10, 2 );
+$theme_places_specs = current_theme_supports( 'yarn-shop-product-specs' );
+remove_theme_support( 'yarn-shop-product-specs' );
 $spec_result = apply_filters( 'render_block', '<form>purchase form</form>', $spec_block );
+add_theme_support( 'yarn-shop-product-specs' );
+$themed_result = apply_filters( 'render_block', '<form>purchase form</form>', $spec_block );
+if ( ! $theme_places_specs ) {
+	remove_theme_support( 'yarn-shop-product-specs' );
+}
 // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restore the caller's query after the isolated filter assertion.
 $GLOBALS['wp_query'] = $old_query;
 pin703_assert( false !== strpos( $spec_result, 'class="yarn-shop-specs"' ), 'product specifications filter did not prepend specifications for a product' );
 pin703_assert( false !== strpos( $spec_result, '<form>purchase form</form>' ), 'product specifications filter did not preserve the original block content' );
-WP_CLI::log( 'PASS product specifications filter: seeded product specs prepended; original purchase form preserved' );
+pin703_assert( '<form>purchase form</form>' === $themed_result, 'product specifications filter added specifications although the theme places them itself' );
+pin703_assert( array() !== yarn_shop_specs_rows( wc_get_product( $product_id ) ), 'product specification rows are empty for a seeded product' );
+WP_CLI::log( 'PASS product specifications filter: seeded product specs prepended; original purchase form preserved; left to a theme that places them' );
+
+// Product page facts: what the price buys, the shade row, the offer note and the yarn details for Melange colour 10.
+$melange_ten = wc_get_product( wc_get_product_id_by_sku( 'KNITCO-MELANGE-10' ) );
+if ( ! $melange_ten instanceof WC_Product ) {
+	WP_CLI::error( 'Melange colour 10 (KNITCO-MELANGE-10) is missing' );
+}
+$price_unit = yarn_shop_catalogue_price_unit( $melange_ten );
+pin703_assert( 'per ball' === $price_unit['text'] && true === $price_unit['whole'], 'price unit for a one-ball sale unit is not "per ball"' );
+$shade_ids = array_map( static fn ( WC_Product $shade ) => $shade->get_id(), yarn_shop_catalogue_shade_family( $melange_ten ) );
+pin703_assert( count( $shade_ids ) > 1 && in_array( $melange_ten->get_id(), $shade_ids, true ), 'shade row for Melange colour 10 does not hold its line\'s shades and itself' );
+pin703_assert( '10' === yarn_shop_catalogue_shade( $melange_ten ), 'shade code for Melange colour 10 is not 10' );
+pin703_assert( 1 === count( apply_filters( 'yarn_shop_offer_notes', array(), $melange_ten ) ), 'Melange colour 10 does not carry exactly one offer note' );
+$melange_rows = yarn_shop_specs_rows( $melange_ten );
+pin703_assert( isset( $melange_rows['fibre'], $melange_rows['weight'], $melange_rows['length'] ), 'yarn details for Melange colour 10 lack fibre, weight or length' );
+WP_CLI::log( 'PASS product page facts: per ball, ' . count( $shade_ids ) . ' shades, one offer note, fibre/weight/length rows' );
 
 // 3. Exercise the registered action with cart-shaped fixtures; no cart/session/order is persisted.
 pin703_assert( false !== has_action( 'woocommerce_cart_calculate_fees', 'yarn_shop_melange_apply_offer' ), 'melange offer action is not registered' );
