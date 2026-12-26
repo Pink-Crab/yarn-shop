@@ -12,12 +12,21 @@ License: GPL-2.0-or-later
 
 /*
  * Colours, type, spacing and widths are theme.json presets (--wp--preset--*)
- * and custom values (--wp--custom--*). This file holds only what theme.json
- * cannot express: the header and footer layout, WooCommerce and plugin markup
- * that does not take the element styles, and the page sections.
- * Breakpoints: 480px (the header links spread across one row), 600px
- * (header spacing), 782px (WordPress columns stack below it) and 1080px (the
- * header and footer take their desktop layout).
+ * and custom values (--wp--custom--*): the type scale, the one page gutter
+ * shared by header, content and footer, and the section space grow from the
+ * 320 and 390 phone boards to the 1440 desktop boards. This file holds only
+ * what theme.json cannot express: the header and footer layout, WooCommerce
+ * and plugin markup that does not take the element styles, and the page
+ * sections.
+ *
+ * Mobile first: the base rules are the 390 phone design and work from 320px.
+ * min-width queries grow the layout at these breakpoints only:
+ *   480px   large phones (the company lines join in the footer)
+ *   600px   small tablets (product tiles three across)
+ *   768px   tablet: one header row with the search field, footer columns
+ *   1024px  desktop: the links in the header bar, the desktop footer
+ *   1280px  the full-size logo and the desktop link spacing
+ *   1440px  the approved desktop boards
  */
 
 /* Base. */
@@ -70,7 +79,11 @@ html {
 	margin-top: auto;
 }
 
-/* Header: logo, menu, search and bag, 94px tall at desktop width. */
+/*
+ * Header. Phone: the logo, the bag and the Menu button on a 64px row, the
+ * search field across the width below, and the main links folded behind Menu
+ * (inc/header.php, assets/js/site.js). When opened they push the page down.
+ */
 .wp-site-blocks > header {
 	margin-block: 0;
 }
@@ -78,65 +91,46 @@ html {
 .site-header__bar {
 	position: relative;
 	display: grid;
-	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	grid-template-rows: minmax(var(--wp--custom--header-row), auto) auto auto;
 	grid-template-areas:
-		"brand actions"
-		"menu menu";
+		"brand actions toggle"
+		"search search search"
+		"menu menu menu";
 	align-items: center;
-	column-gap: var(--wp--preset--spacing--20);
-	padding-block: var(--wp--preset--spacing--20) 0;
 }
 
-.site-header__bar > * {
+.site-header__bar > *,
+.site-header__tools > * {
 	margin-block: 0;
 }
 
-.site-brand {
-	grid-area: brand;
+/*
+ * Search and bag are one group at desktop width only; below it they sit in
+ * the bar's own grid.
+ */
+.site-header__tools {
+	display: contents;
 }
 
-.site-brand .wp-block-image {
-	margin: 0;
+/*
+ * The logo artwork carries 2.4% clear space on its left; the ink meets the
+ * gutter.
+ */
+.site-brand {
+	--brand-width: clamp(9.375rem, 57.14vw - 2.054rem, 11.875rem);
+	grid-area: brand;
+	justify-self: start;
+	margin: 0 0 0 calc(var(--brand-width) * -0.024);
 }
 
 .site-brand img {
 	display: block;
-}
-
-.site-brand__wide {
-	display: none;
-}
-
-.site-brand__compact img {
-	width: 9.375rem;
-}
-
-/*
- * Below 1080px the four links sit in their own row under the logo, search and
- * bag: two by two on a phone, spread edge to edge from 480px.
- */
-nav.site-header__nav {
-	grid-area: menu;
-	margin-top: var(--wp--preset--spacing--20);
-	border-top: var(--wp--custom--line);
-	padding-block: var(--wp--preset--spacing--20);
-}
-
-.site-header__nav .wp-block-navigation__container {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--30);
-	width: 100%;
+	width: var(--brand-width);
 }
 
 .site-header__actions {
 	grid-area: actions;
-	justify-self: end;
-}
-
-.site-header__actions .wp-block-navigation__container {
-	flex-wrap: nowrap;
-	column-gap: var(--wp--preset--spacing--30);
 }
 
 .stocked-yarn-nav .wp-block-navigation-item__content {
@@ -149,6 +143,9 @@ nav.site-header__nav {
 .stocked-yarn-nav .wp-block-navigation-item__content:hover,
 .stocked-yarn-nav .wp-block-navigation-item__content:focus-visible,
 .stocked-yarn-nav .current-menu-item > .wp-block-navigation-item__content,
+.site-header__email .wp-block-navigation-item__content,
+.site-menu-toggle:hover > span,
+.site-menu-toggle:focus-visible > span,
 .site-header__search .wp-block-search__button:hover,
 .site-header__search .wp-block-search__button:focus-visible,
 .site-footer__email a,
@@ -162,17 +159,161 @@ nav.site-header__nav {
 	text-underline-offset: 0.3em;
 }
 
-/*
- * Search opens from a button; the magnifier is drawn here and the word stays
- * the button's name.
- */
-.site-header__search .wp-block-search__button {
+/* Icons are masks in the text colour; the words stay the controls' names. */
+.site-header__actions .wp-block-navigation-item__content::before,
+.site-menu-toggle::before,
+.site-header__search .wp-block-search__button::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 1.125rem;
+	height: 1.25rem;
+	background: currentcolor;
+	mask: url(assets/images/bag.svg) center / contain no-repeat;
+}
+
+/* The bag: its icon and the count; the word joins them from tablet width. */
+.site-header__actions .wp-block-navigation-item__content {
 	display: inline-flex;
 	align-items: center;
+	gap: 0.5rem;
+	min-width: 2.75rem;
+	min-height: var(--wp--custom--control-height);
+}
+
+.site-header__actions .cart-nav-link__name {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/*
+ * The Menu button: three lines and "Menu", a cross and "Close" when open. The
+ * script shows it; without the script the links stay in view.
+ */
+.site-menu-toggle {
+	grid-area: toggle;
+	display: inline-flex;
+	margin-left: 1.25rem;
+	align-items: center;
 	gap: 0.625rem;
+	min-width: var(--wp--custom--control-height);
+	min-height: var(--wp--custom--control-height);
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--control);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.site-menu-toggle[hidden],
+.site-menu-toggle[aria-expanded="true"] .site-menu-toggle__open,
+.site-menu-toggle[aria-expanded="false"] .site-menu-toggle__close {
+	display: none;
+}
+
+.site-menu-toggle::before {
+	width: 1.25rem;
+	mask-image: url(assets/images/menu.svg);
+}
+
+.site-menu-toggle[aria-expanded="true"]::before {
+	mask-image: url(assets/images/close.svg);
+}
+
+/* "Menu" and "Close" take the same room, so opening moves nothing. */
+.site-menu-toggle > span {
+	min-width: 2.5em;
+	text-align: right;
+}
+
+/*
+ * The open menu: the main links on 64px rows between rules, the contact email
+ * at the foot, edge to edge under the header.
+ */
+nav.site-header__nav {
+	grid-area: menu;
+	margin-inline: calc(var(--wp--custom--page-gutter) * -1);
+	padding-inline: var(--wp--custom--page-gutter);
+	border-block: var(--wp--custom--line);
+}
+
+.site-header__bar.has-menu-toggle:not(.is-menu-open) .site-header__nav {
+	display: none;
+}
+
+.site-header__nav .wp-block-navigation__container {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0;
+	width: 100%;
+}
+
+.site-header__nav .wp-block-navigation-item {
+	border-bottom: var(--wp--custom--line);
+}
+
+.site-header__nav .wp-block-navigation-item:last-child {
+	border-bottom: 0;
+}
+
+.site-header__nav .wp-block-navigation-item__content {
+	display: flex;
+	align-items: center;
+	min-height: var(--wp--custom--header-row);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.site-header__nav .site-header__email .wp-block-navigation-item__content {
+	min-height: 5rem;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--control);
+	font-weight: 600;
+	letter-spacing: normal;
+}
+
+/*
+ * Search: on phones and tablets an open field with the magnifier, which is
+ * the submit button, inside it; Enter searches.
+ */
+.site-header__search {
+	grid-area: search;
+	margin-bottom: 0.75rem;
+}
+
+.site-header__search .wp-block-search__inside-wrapper {
+	gap: var(--wp--preset--spacing--10);
+	min-height: var(--wp--custom--control-height);
+	padding: 0 0.75rem;
+	border: 1.5px solid var(--wp--preset--color--contrast);
+	border-radius: 0;
+	background: transparent;
+	box-sizing: border-box;
+}
+
+.site-header__search .wp-block-search__inside-wrapper:has(.wp-block-search__input:focus-visible) {
+	outline: var(--wp--custom--focus);
+	outline-offset: 3px;
+}
+
+/* Three classes: core's button-inside padding is set at that weight. */
+.site-header__search .wp-block-search__inside-wrapper .wp-block-search__button {
+	order: -1;
+	display: inline-flex;
+	align-items: center;
+	gap: 0;
+	min-width: 1.5rem;
+	min-height: 1.5rem;
 	margin: 0;
 	padding: 0;
-	min-height: 1.5rem;
 	border: 0;
 	background: transparent;
 	color: inherit;
@@ -182,107 +323,40 @@ nav.site-header__nav {
 }
 
 .site-header__search .wp-block-search__button::before {
-	content: "";
 	width: 1.3125rem;
 	height: 1.3125rem;
-	background: currentcolor;
-	mask: url(assets/images/search.svg) center / contain no-repeat;
+	mask-image: url(assets/images/search.svg);
 }
 
-.site-header__search .wp-block-search__inside-wrapper {
-	border: 0;
+/* The wrapper draws the field and its focus ring. */
+.site-header__search .wp-block-search__inside-wrapper .wp-block-search__input {
+	flex: 1 1 auto;
+	min-width: 0;
 	padding: 0;
-	gap: var(--wp--preset--spacing--10);
-}
-
-.site-header__search .wp-block-search__input {
+	border: 0;
+	background: transparent;
+	color: inherit;
 	font: inherit;
-	font-size: var(--wp--preset--font-size--medium);
+	font-size: var(--wp--preset--font-size--control);
 }
 
-/*
- * The opened search field drops below the header bar, so the logo, bag and
- * menu stay where they are.
- */
-.site-header__actions,
-.site-header__search,
-.site-header__search .wp-block-search__inside-wrapper {
-	position: static;
+.site-header__search .wp-block-search__input:focus-visible {
+	outline: 0;
 }
 
-.site-header__search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
-	position: absolute;
-	top: 100%;
-	right: 0;
-	z-index: var(--wp--custom--layer--popover);
-	width: min(100%, 26rem);
-}
-
-@media (min-width: 480px) {
-
-	.site-header__nav .wp-block-navigation__container {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-	}
-}
-
-@media (min-width: 600px) {
-
-	.site-header__actions .wp-block-navigation__container {
-		column-gap: var(--wp--preset--spacing--50);
-	}
-
-	.site-header__search .wp-block-search__button {
-		font-size: var(--wp--preset--font-size--control);
-	}
-}
-
-@media (min-width: 1080px) {
-
-	.site-header__bar {
-		grid-template-columns: auto minmax(0, 1fr) auto;
-		grid-template-areas: "brand menu actions";
-		min-height: var(--wp--custom--header-height);
-		padding-block: 0;
-	}
-
-	nav.site-header__nav {
-		margin-top: 0;
-		border-top: 0;
-		padding-block: 0;
-		justify-self: center;
-	}
-
-	.site-header__nav .wp-block-navigation__container {
-		display: flex;
-		flex-wrap: nowrap;
-		justify-content: center;
-		column-gap: var(--wp--preset--spacing--50);
-	}
-
-	.site-brand__wide {
-		display: block;
-		margin-left: -0.4375rem;
-	}
-
-	.site-brand__wide img {
-		width: 18.5rem;
-	}
-
-	.site-brand__compact {
-		display: none;
-	}
+.site-header__search .wp-block-search__input::placeholder {
+	color: inherit;
+	opacity: 0.85;
 }
 
 /* Footer: clearance line, shop and range links, email, company details. */
 .site-footer {
-	padding-top: var(--wp--preset--spacing--70);
+	padding-top: var(--wp--custom--section-space);
 }
 
 .site-footer__inner {
 	border-top: var(--wp--custom--line);
-	padding-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+	padding-block: 2.5rem;
 }
 
 .site-footer__inner > * {
@@ -296,7 +370,7 @@ nav.site-header__nav {
 		"shop shop"
 		"links ranges"
 		"email email";
-	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
+	gap: var(--wp--preset--spacing--20);
 }
 
 .site-footer__columns > * {
@@ -325,7 +399,14 @@ nav.site-header__nav {
 }
 
 .site-footer__nav .wp-block-navigation__container {
-	row-gap: 0.75rem;
+	row-gap: 0;
+}
+
+/* 40px rows: tap targets with room between them. */
+.site-footer__nav .wp-block-navigation-item__content {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.5rem;
 }
 
 .site-footer__email {
@@ -334,12 +415,15 @@ nav.site-header__nav {
 	font-weight: 600;
 }
 
+/*
+ * On a phone the company name has its own line, so the number never sits
+ * alone.
+ */
 .site-footer__company {
 	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
-	margin-top: var(--wp--preset--spacing--50);
+	flex-direction: column;
+	gap: 0.375rem;
+	margin-top: var(--wp--preset--spacing--40);
 	font-size: var(--wp--preset--font-size--small);
 }
 
@@ -347,21 +431,211 @@ nav.site-header__nav {
 	margin-block: 0;
 }
 
-@media (min-width: 1080px) {
+.site-footer__company-part {
+	display: block;
+}
 
-	.site-footer__inner {
-		padding-top: var(--wp--preset--spacing--50);
+.site-footer__company-joint {
+	display: none;
+}
+
+@media (min-width: 480px) {
+
+	.site-footer__company-part,
+	.site-footer__company-joint {
+		display: inline;
+	}
+}
+
+/*
+ * Tablet: one 80px header row (logo, the search field in the middle, Bag with
+ * its word, Menu); the footer's two link columns move beside the clearance
+ * line.
+ */
+@media (min-width: 768px) {
+
+	.site-header__bar {
+		grid-template-columns: auto minmax(0, 1fr) auto auto;
+		grid-template-rows: minmax(5rem, auto) auto;
+		grid-template-areas:
+			"brand search actions toggle"
+			"menu menu menu menu";
+		column-gap: var(--wp--preset--spacing--40);
 	}
 
-	/* Columns start at 0, 437 and 709 of the board's 1328px footer. */
+	.site-brand {
+		--brand-width: 14.125rem;
+	}
+
+	.site-menu-toggle {
+		margin-left: 0;
+	}
+
+	.site-header__search {
+		justify-self: center;
+		width: 100%;
+		max-width: 15rem;
+		margin-bottom: 0;
+	}
+
+	.site-header__actions .cart-nav-link__name {
+		position: static;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip-path: none;
+	}
+
 	.site-footer__columns {
-		grid-template-columns: minmax(0, 437fr) minmax(0, 272fr) minmax(0, 379fr) auto;
-		grid-template-areas: "shop links ranges email";
+		grid-template-columns: minmax(0, 320fr) minmax(0, 188fr) minmax(0, 196fr);
+		grid-template-areas:
+			"shop links ranges"
+			"email email email";
 		column-gap: 0;
+	}
+}
+
+/*
+ * Desktop: the four links in the bar between the logo and Search and Bag, as
+ * on the boards; the Menu button and the menu's email leave the page. Search
+ * folds to its button; the field opens under the bar when it takes focus (an
+ * empty search sends the browser's focus there too).
+ */
+@media (min-width: 1024px) {
+
+	.site-header__bar {
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		grid-template-rows: minmax(var(--wp--custom--header-height), auto);
+		grid-template-areas: "brand menu tools";
+	}
+
+	/* The links sit at the middle of the page, as on the boards. */
+	.site-header__tools {
+		grid-area: tools;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		column-gap: var(--wp--preset--spacing--40);
+	}
+
+	.site-menu-toggle,
+	.site-header__nav .site-header__email {
+		display: none;
+	}
+
+	nav.site-header__nav,
+	.site-header__bar.has-menu-toggle:not(.is-menu-open) .site-header__nav {
+		display: flex;
+		margin-inline: 0;
+		padding-inline: 0;
+		border-block: 0;
+	}
+
+	.site-header__nav .wp-block-navigation__container {
+		flex-direction: row;
+		column-gap: var(--wp--preset--spacing--40);
+	}
+
+	.site-header__nav .wp-block-navigation-item {
+		border-bottom: 0;
+	}
+
+	.site-header__nav .wp-block-navigation-item__content {
+		display: inline-block;
+		min-height: 1.5rem;
+		font-family: var(--wp--preset--font-family--body);
+		font-size: inherit;
+		font-weight: inherit;
+		letter-spacing: normal;
+	}
+
+	.site-header__search {
+		width: auto;
+		max-width: none;
+	}
+
+	.site-header__actions .wp-block-navigation-item__content::before {
+		content: none;
+	}
+
+	.site-header__search .wp-block-search__inside-wrapper,
+	.site-header__search .wp-block-search__inside-wrapper:has(.wp-block-search__input:focus-visible) {
+		min-height: 1.5rem;
+		padding: 0;
+		border: 0;
+		outline: 0;
+	}
+
+	.site-header__search .wp-block-search__inside-wrapper .wp-block-search__button {
+		gap: 0.625rem;
+		font-size: var(--wp--preset--font-size--control);
+	}
+
+	.site-header__search .wp-block-search__inside-wrapper .wp-block-search__input {
+		position: absolute;
+		top: 100%;
+		right: 0;
+		z-index: var(--wp--custom--layer--popover);
+		width: min(100%, 26rem);
+		min-height: var(--wp--custom--control-height);
+		padding: 0 0.75rem;
+		border: 1.5px solid var(--wp--preset--color--contrast);
+		background: var(--wp--preset--color--base);
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.site-header__search .wp-block-search__input:focus {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	.site-header__search .wp-block-search__input:focus-visible {
+		outline: var(--wp--custom--focus);
+	}
+
+	.site-footer__inner {
+		padding-block: var(--wp--preset--spacing--50);
+	}
+
+	/*
+	 * Columns start at 0, 437 and 709 of the board's 1328px footer; the email
+	 * takes its own width at the end.
+	 */
+	.site-footer__columns {
+		grid-template-columns: minmax(0, 437fr) minmax(0, 272fr) minmax(0, 423fr) auto;
+		grid-template-areas: "shop links ranges email";
 	}
 
 	.site-footer__email {
 		text-align: right;
+	}
+
+	.site-footer__company {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
+	}
+}
+
+/* The full-size logo and the boards' 48px between the links. */
+@media (min-width: 1280px) {
+
+	.site-brand {
+		--brand-width: 18.5rem;
+	}
+
+	.site-header__nav .wp-block-navigation__container {
+		column-gap: var(--wp--preset--spacing--50);
+	}
+}
+
+/* The approved boards: Search and Bag 53px apart. */
+@media (min-width: 1440px) {
+
+	.site-header__tools {
+		column-gap: 3.25rem;
 	}
 }
 
@@ -400,10 +674,9 @@ nav.site-header__nav {
 }
 
 /*
- * One field look for every form control the theme and the catalogue plugin
- * print: the header search, the price fields and WooCommerce's quantity.
+ * One field look for the form controls the catalogue plugin and WooCommerce
+ * print: the price fields and WooCommerce's quantity.
  */
-.site-header__search .wp-block-search__input,
 .yarn-shop-filters input[type="number"],
 .woocommerce .quantity .qty {
 	min-height: var(--wp--custom--control-height);
@@ -490,7 +763,7 @@ nav.site-header__nav {
 	}
 }
 
-@media (min-width: 782px) {
+@media (min-width: 768px) {
 
 	.product-tiles .wc-block-product-template {
 		gap: var(--wp--preset--spacing--50) var(--wp--custom--gutter);
@@ -593,7 +866,7 @@ nav.site-header__nav {
 		aspect-ratio: 1440 / 568;
 	}
 
-	/* Two photos side by side under the text; 782px puts the text beside them. */
+	/* Two photos side by side under the text; 768px puts the text beside them. */
 	.home-range--views {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--20);
@@ -604,7 +877,7 @@ nav.site-header__nav {
 	}
 }
 
-@media (min-width: 782px) {
+@media (min-width: 768px) {
 
 	.home-range--tiles {
 		gap: var(--wp--preset--spacing--60) var(--wp--custom--gutter);
@@ -916,7 +1189,7 @@ nav.site-header__nav {
 	}
 }
 
-@media (min-width: 782px) {
+@media (min-width: 768px) {
 
 	.shop-head {
 		grid-template-columns: minmax(0, 1fr) auto;
@@ -1230,7 +1503,7 @@ nav.site-header__nav {
 	font-weight: 600;
 }
 
-@media (min-width: 782px) {
+@media (min-width: 768px) {
 
 	.product-layout {
 		grid-template-columns: minmax(0, 690fr) minmax(0, 556fr);

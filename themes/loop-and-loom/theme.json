@@ -89,22 +89,22 @@
         {
           "slug": "small",
           "name": "Company text",
-          "size": "1.0625rem"
+          "size": "clamp(0.9375rem, 0.19vw + 0.891rem, 1.0625rem)"
         },
         {
           "slug": "medium",
           "name": "Body",
-          "size": "1.125rem"
+          "size": "clamp(1.0625rem, 0.095vw + 1.039rem, 1.125rem)"
         },
         {
           "slug": "control",
           "name": "Controls",
-          "size": "1.25rem"
+          "size": "clamp(1.0625rem, 0.286vw + 0.993rem, 1.25rem)"
         },
         {
           "slug": "large",
           "name": "Product name",
-          "size": "1.4375rem"
+          "size": "clamp(0.9375rem, min(1.429vw + 0.652rem, 0.667vw + 0.838rem), 1.4375rem)"
         },
         {
           "slug": "lead",
@@ -114,22 +114,22 @@
         {
           "slug": "x-large",
           "name": "Footer heading",
-          "size": "2rem"
+          "size": "clamp(1.5rem, 0.762vw + 1.314rem, 2rem)"
         },
         {
           "slug": "headline",
           "name": "Product name",
-          "size": "clamp(2rem, 1.5rem + 1.8vw, 3.125rem)"
+          "size": "clamp(1.75rem, min(5.714vw + 0.607rem, 1.714vw + 1.582rem), 3.125rem)"
         },
         {
           "slug": "xx-large",
           "name": "Section head",
-          "size": "clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem)"
+          "size": "clamp(1.625rem, min(2.857vw + 1.054rem, 2.667vw + 1.1rem), 3.5rem)"
         },
         {
           "slug": "display",
           "name": "Display",
-          "size": "clamp(3rem, 1.75rem + 5vw, 5.25rem)"
+          "size": "clamp(2.125rem, min(8.571vw + 0.411rem, 4.19vw + 1.479rem), 5.25rem)"
         }
       ],
       "fontFamilies": [
@@ -168,7 +168,10 @@
       ]
     },
     "custom": {
+      "page-gutter": "clamp(1rem, min(5.714vw - 0.143rem, max(3.175vw + 0.476rem, 3.571vw + 0.286rem)), 3.5rem)",
+      "section-space": "clamp(3rem, min(11.43vw + 0.714rem, max(4.233vw + 2.468rem, 3.571vw + 2.786rem)), 6rem)",
       "header-height": "5.875rem",
+      "header-row": "4rem",
       "control-height": "2.75rem",
       "gutter": "1.625rem",
       "button": {
@@ -191,9 +194,9 @@
     "spacing": {
       "padding": {
         "top": "0",
-        "right": "clamp(1.25rem, 3.9vw, 3.5rem)",
+        "right": "var(--wp--custom--page-gutter)",
         "bottom": "0",
-        "left": "clamp(1.25rem, 3.9vw, 3.5rem)"
+        "left": "var(--wp--custom--page-gutter)"
       },
       "blockGap": "var(--wp--preset--spacing--30)"
     },

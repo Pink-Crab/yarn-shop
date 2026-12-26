@@ -1,7 +1,8 @@
 <?php
 /**
- * Theme setup, styles and the live shop links in the navigation; the front page data is in inc/home.php, the shop
- * archive data and the product tile photographs in inc/shop.php, the product page data in inc/product.php.
+ * Theme setup, the stylesheet and script, and the live shop links in the navigation; the header's Menu button is in
+ * inc/header.php, the front page data in inc/home.php, the shop archive data and the product tile photographs in
+ * inc/shop.php, the product page data in inc/product.php.
  *
  * @package Loop_And_Loom
  */
@@ -10,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once get_theme_file_path( 'inc/header.php' );
 require_once get_theme_file_path( 'inc/home.php' );
 require_once get_theme_file_path( 'inc/shop.php' );
 require_once get_theme_file_path( 'inc/product.php' );
@@ -17,7 +19,18 @@ require_once get_theme_file_path( 'inc/product.php' );
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'loop-and-loom', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) . '.' . filemtime( get_stylesheet_directory() . '/style.css' ) );
+		$version = wp_get_theme()->get( 'Version' );
+		wp_enqueue_style( 'loop-and-loom', get_stylesheet_uri(), array(), $version . '.' . filemtime( get_stylesheet_directory() . '/style.css' ) );
+		wp_enqueue_script(
+			'loop-and-loom',
+			get_theme_file_uri( 'assets/js/site.js' ),
+			array(),
+			$version . '.' . filemtime( get_theme_file_path( 'assets/js/site.js' ) ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 	}
 );
 
@@ -55,6 +68,15 @@ add_action(
 		}
 	}
 );
+
+/**
+ * The shop's contact email, shown at the foot of the phone menu and in the footer.
+ *
+ * @return string
+ */
+function loop_and_loom_contact_email(): string {
+	return 'hello@pinkcrab.co.uk';
+}
 
 /**
  * Stocked yarn ranges: the child categories of Yarn that hold products.
@@ -132,7 +154,8 @@ function loop_and_loom_point_at_shop_page( array $link, string $page ): array {
  * The links one placeholder in a stocked-yarn-nav menu stands for.
  *
  * Placeholders are navigation links marked by class: shop-nav-link (the shop page), cart-nav-link (the basket,
- * labelled with its item count), accessories-nav-link (the Accessories category) and yarn-ranges-nav-link (one link
+ * labelled with its item count; the word is in its own span so the phone header can show the count beside the bag
+ * icon alone), accessories-nav-link (the Accessories category) and yarn-ranges-nav-link (one link
  * per stocked yarn range; add yarn-ranges-largest-N to keep the N largest ranges).
  *
  * @param array<string, mixed> $child Parsed inner block of the navigation.
@@ -152,7 +175,7 @@ function loop_and_loom_live_links( array $child ): array {
 	if ( in_array( 'cart-nav-link', $classes, true ) ) {
 		$count                   = WC()->cart instanceof WC_Cart ? WC()->cart->get_cart_contents_count() : 0;
 		$child                   = loop_and_loom_point_at_shop_page( $child, 'cart' );
-		$child['attrs']['label'] = sprintf( '%1$s (%2$d)', (string) ( $child['attrs']['label'] ?? '' ), $count );
+		$child['attrs']['label'] = sprintf( '<span class="cart-nav-link__name">%1$s</span> (%2$d)', esc_html( (string) ( $child['attrs']['label'] ?? '' ) ), $count );
 		return array( $child );
 	}
 	if ( in_array( 'accessories-nav-link', $classes, true ) ) {
