@@ -828,37 +828,18 @@ nav.site-header__nav {
 }
 
 /*
- * The Melange tiles, and the product page's related yarns: a row that scrolls
- * sideways, running out to the right edge of the screen. Each tile is 68% of
- * the gutter's width less the gap, at most 16rem, so the next tile shows; the
- * row's end padding lets the last tile settle on the gutter. Every tile is a
- * link, so the keyboard scrolls the row too.
+ * The Melange tiles, and the product page's related yarns: a grid that wraps
+ * inside the gutter, two across on phones as in the shop, three from 768.
  */
 .home-range--tiles .product-tiles {
 	margin-top: var(--wp--preset--spacing--40);
 }
 
-.home-range--tiles .product-tiles,
-.product-related .product-tiles {
-	margin-right: calc(-1 * var(--wp--custom--page-gutter));
-}
-
 .home-range--tiles .wc-block-product-template,
 .product-related .wc-block-product-template {
-	display: flex;
-	gap: 0.75rem;
-	padding-right: var(--wp--custom--page-gutter);
-	overflow-x: auto;
-	overscroll-behavior-x: contain;
-	scroll-snap-type: x mandatory;
-	scrollbar-width: none;
-}
-
-.home-range--tiles .wc-block-product,
-.product-related .wc-block-product {
-	flex: 0 0 min(calc((100% - 0.75rem) * 0.68), 16rem);
-	scroll-snap-align: start;
-	text-align: start;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--20);
 }
 
 .home-range--tiles .wp-block-post-title,
@@ -955,23 +936,9 @@ nav.site-header__nav {
 		margin-top: var(--wp--preset--spacing--50);
 	}
 
-	.home-range--tiles .product-tiles,
-	.product-related .product-tiles {
-		margin-right: 0;
-	}
-
 	.home-range--tiles .wc-block-product-template,
 	.product-related .wc-block-product-template {
-		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--wp--preset--spacing--20);
-		padding-right: 0;
-		overflow: visible;
-	}
-
-	.home-range--tiles .wc-block-product,
-	.product-related .wc-block-product {
-		text-align: center;
 	}
 
 	.home-range--tiles .wp-block-post-title {
@@ -1121,27 +1088,23 @@ nav.site-header__nav {
 }
 
 /*
- * The ranges run out to both screen edges and scroll sideways; the padding
- * keeps each link's focus ring inside the row.
+ * The ranges wrap onto as many lines as the width needs; the row gap clears
+ * the current range's underline, the padding each link's focus ring.
  */
 .shop-ranges {
 	grid-area: ranges;
 	margin-top: 0.75rem;
-	margin-inline: calc(-1 * var(--wp--custom--page-gutter));
 }
 
 .shop-ranges ul {
 	display: flex;
-	gap: var(--wp--custom--gutter);
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--20) var(--wp--custom--gutter);
 	margin: 0;
-	padding: 0.5rem var(--wp--custom--page-gutter);
-	overflow-x: auto;
-	overscroll-behavior-x: contain;
-	scrollbar-width: none;
+	padding: 0.5rem 0;
 	list-style: none;
 	font-size: var(--wp--preset--font-size--shop-range);
 	font-weight: 500;
-	white-space: nowrap;
 }
 
 .shop-ranges a {
