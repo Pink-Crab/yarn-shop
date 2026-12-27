@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "yarn-shop/product-availability",
+	"title": "Product availability",
+	"category": "woocommerce",
+	"description": "One-off line, or sold guidance, for the product being viewed.",
+	"textdomain": "yarn-shop-catalogue",
+	"supports": {
+		"autoRegister": true,
+		"html": false,
+		"multiple": true
+	},
+	"render": "file:./render.php"
+}

@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "yarn-shop/product-pack",
+	"title": "Product pack line",
+	"category": "woocommerce",
+	"description": "The pack or sale unit line for the product in context.",
+	"textdomain": "yarn-shop-catalogue",
+	"supports": {
+		"autoRegister": true,
+		"html": false,
+		"multiple": true
+	},
+	"render": "file:./render.php",
+	"usesContext": [
+		"postId"
+	]
+}

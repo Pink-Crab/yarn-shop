@@ -12,3 +12,5 @@ plugins/*
 !plugins/yarn-shop-melange-offer.php
 
 !plugins/yarn-shop-product-specs/
+
+!plugins/yarn-shop-catalogue/
