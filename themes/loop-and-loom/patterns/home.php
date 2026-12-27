@@ -28,11 +28,12 @@ $loop_and_loom_cover_block = array(
 );
 
 if ( null !== $loop_and_loom_melange ) {
-	// Three in-stock colours of the range, as product tiles (their tile photographs are chosen in inc/shop.php).
+	// Four in-stock colours of the range, as product tiles: two full rows on phones, the first three from 768px
+	// (style.css). Their tile photographs are chosen in inc/shop.php.
 	$loop_and_loom_tiles_block  = array(
 		'queryId'       => 1,
 		'query'         => array(
-			'perPage'                       => 3,
+			'perPage'                       => 4,
 			'pages'                         => 1,
 			'offset'                        => 0,
 			'postType'                      => 'product',
